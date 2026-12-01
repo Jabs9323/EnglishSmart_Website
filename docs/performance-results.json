@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-01T23:04:55.093Z",
+  "classification": "Medición de laboratorio local; no es Lighthouse ni datos de campo",
+  "conditions": {
+    "viewport": "390×844",
+    "cpuSlowdown": 4,
+    "latencyMs": 100,
+    "downloadBytesPerSecond": 200000,
+    "cache": false,
+    "samples": 3
+  },
+  "samples": [
+    {
+      "lcp": 2128,
+      "cls": 0.0003262991276372602,
+      "transferBytes": 760053,
+      "domContentLoaded": 2106.7999999523163
+    },
+    {
+      "lcp": 2120,
+      "cls": 0.0003262991276372602,
+      "transferBytes": 760053,
+      "domContentLoaded": 2118.2999999523163
+    },
+    {
+      "lcp": 2076,
+      "cls": 0.0003262991276372602,
+      "transferBytes": 760053,
+      "domContentLoaded": 2066.7000000476837
+    }
+  ],
+  "limits": "INP y métricas de usuarios reales pendientes; localhost no representa la infraestructura productiva."
+}

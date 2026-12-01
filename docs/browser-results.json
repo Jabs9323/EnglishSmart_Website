@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01T23:03:15.005Z",
+  "checks": [
+    "30 rutas verificadas en seis resoluciones; imágenes, H1 y consola revisados",
+    "Evaluación progresiva completa, validación, listening y resultado 8/8",
+    "Actividad grammar: validación, resultado y audio estable cuando aplica",
+    "Actividad quiz: validación, resultado y audio estable cuando aplica",
+    "Actividad listening: validación, resultado y audio estable cuando aplica",
+    "Actividad conversation: validación, resultado y audio estable cuando aplica",
+    "Actividad vocabulary: validación, resultado y audio estable cuando aplica",
+    "Actividad music: validación, resultado y audio estable cuando aplica",
+    "Actividad dangerous: validación, resultado y audio estable cuando aplica",
+    "Actividad professions: validación, resultado y audio estable cuando aplica",
+    "Actividad possessives: validación, resultado y audio estable cuando aplica",
+    "Progreso e historial de nueve actividades persisten tras recarga",
+    "Formulario en dos pasos, sin datos personales ni envío",
+    "Exploración de cursos por objetivo",
+    "Búsqueda, filtros y estado vacío de recursos",
+    "Buscador de blog",
+    "Pestañas de niveles operables por teclado",
+    "Dashboard empresarial filtrable y exportación CSV",
+    "Menú móvil y cierre con Escape",
+    "404 con estado HTTP correcto y navegación propia"
+  ],
+  "errors": [],
+  "overflows": [],
+  "badImages": [],
+  "a11y": [],
+  "networkErrors": []
+}

@@ -1,0 +1,11 @@
+ruta_anterior,ruta_propuesta,estado
+/,/,Conservar URL principal
+/home/,/,Validar existencia y canonical antes de activar 301
+/cursos-de-ingles/,/cursos/ingles-general/,Propuesta 301 por validar
+/cursos-empresariales/,/empresas/,Propuesta 301 por validar
+/one-on-one-y-certificaciones/,/cursos/one-on-one/,Evaluar separación y enlaces a preparación antes de 301
+/conocenos/,/nosotros/,Propuesta 301 por validar
+/contacto/,/contacto/,Conservar URL
+/promociones/,/becas-y-convenios/,Revisar equivalencia comercial antes de 301
+/blog/,/blog/,Conservar o migrar con inventario completo
+Artículos individuales,URL original o nueva validada,No redirigir artículos en bloque a la portada

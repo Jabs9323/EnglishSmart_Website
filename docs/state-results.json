@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "Anterior conserva la respuesta",
+    "Reinicio de actividad limpia feedback",
+    "Formulario en paso 2",
+    "Cancelar y confirmar reinicio de progreso",
+    "FAQ desplegable"
+  ],
+  "reports": [
+    {
+      "state": "assessment-question",
+      "violations": []
+    },
+    {
+      "state": "activity-result",
+      "violations": []
+    },
+    {
+      "state": "contact-step-two",
+      "violations": []
+    },
+    {
+      "state": "reset-dialog",
+      "violations": []
+    }
+  ]
+}

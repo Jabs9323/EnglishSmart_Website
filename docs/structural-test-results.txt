@@ -1,0 +1,13 @@
+✔ Todas las rutas tienen HTML indexable, un H1 y metadatos únicos (18.2738ms)
+✔ Los enlaces y activos internos apuntan a archivos existentes (129.336ms)
+✔ La demostración bloquea la indexación (1.6472ms)
+✔ Preguntas y ejercicios tienen respuestas válidas y enlaces editoriales coherentes (0.34ms)
+✔ No se incluyen consultas de auditoría en la navegación pública (1.0333ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 234.2299

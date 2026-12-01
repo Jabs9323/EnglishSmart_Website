@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Archivo independiente: navegación, cursos y evaluación progresiva",
+    "Archivo independiente: audio integrado estable sin solicitudes externas",
+    "Archivo independiente: rutas con parámetros y contacto empresarial"
+  ],
+  "errors": [],
+  "externalRequests": []
+}
