@@ -38,9 +38,13 @@ function renderOriginalPage(route,{link,asset}){
 export const routes=[...new Set([...originalRoutes,...learningRoutes])];
 export function renderPage(route,ctx){const learning=renderLearning(route,ctx);if(learning){if(route==='/aprende/')learning.body+=socialHub(ctx.link)+blogBridge(ctx.link);if(route.startsWith('/blog/'))learning.body+=blogBridge(ctx.link);return learning;}const page=renderOriginalPage(route,ctx),a=ctx.link;
 if(route==='/'){
-page.body=page.body.replace('Aprende inglés con metodología canadiense, profesores expertos y clases diseñadas para la vida real.','Cursos de inglés en línea para la vida y el trabajo. Clases en vivo, metodología canadiense y atención cercana.').replace('Explora nuestros cursos','Encuentra tu curso ideal').replace('class="button outline" href="'+a('/cursos/')+'"','class="button outline" href="'+a('/encuentra-tu-curso/')+'"').replace('<b>reducidos</b>','<b>hasta 12 alumnos</b>');
-page.body=page.body.replace('<section class="section container" id="encuentra-tu-curso">',learningTeaser(a)+'<section class="section container" id="encuentra-tu-curso">');
-page.body=page.body.replace('<section class="trust-section container">',academicFacts(a)+'<section class="trust-section container">');
+const original=page.body;
+const pick=marker=>{const i=original.indexOf(marker);if(i<0)throw Error('V4 missing home section '+marker);const j=original.indexOf('</section>',i);return original.slice(i,j+10);};
+const hero=pick('<section class="home-hero container">').replace('<div class="hero-copy">','<div class="hero-copy">'+badge(a)).replace('Aprende inglés con metodología canadiense, profesores expertos y clases diseñadas para la vida real.','Cursos de inglés en línea con metodología canadiense y profesores expertos.').replace('Explora nuestros cursos','Encuentra tu curso ideal').replace('class="button outline" href="'+a('/cursos/')+'"','class="button outline" href="'+a('/encuentra-tu-curso/')+'"');
+const courses=pick('<section class="section container" id="encuentra-tu-curso">').replace('Hay un inglés para<br>lo que <em>quieres vivir.</em>','Encuentra tu curso de <em>inglés ideal.</em>');
+const partners=partnerships(a).replace(/<div class="v3-company">[\s\S]*?<\/section>$/,'<div class="actions"><a class="button primary" href="'+a('/becas-y-convenios/')+'">Consulta los beneficios de tu convenio</a></div></section>');
+const blog=blogBridge(a);
+page.body=hero+pillars()+courses+partners+community(a)+socialHub(a)+blog+testimonials(a)+pick('<section class="section container faq-section">')+pick('<section class="final-cta">');
 }
 if(['/metodologia/','/niveles/'].includes(route))page.body+=academicFacts(a);
 if(route==='/nosotros/')page.body=page.body.replace('<section class="container about-story">','<section class="container institution-history"><p class="eyebrow">UNA HISTORIA DE CONEXIONES</p><h2>Una historia que sigue<br>abriendo conversaciones.</h2><p>En marzo de 2026, EnglishSmart dedicó una publicación a su 19.º aniversario: una historia de enseñanza, crecimiento y nuevas posibilidades. Conoce ese recorrido en la voz de la institución.</p><a href="https://englishsmart.com.mx/celebrating-19-years-of-passion-purpose-and-possibility/" target="_blank" rel="noopener">Leer la historia publicada por EnglishSmart</a></section><section class="container about-story">');
@@ -51,11 +55,10 @@ page.body=page.body.replace('<button class="button outline" id="export-company">
 page.body=page.body.replace('<div class="company-chart">','<section class="company-breakdown"><h3>Distribución por nivel · ejemplo</h3><div id="company-levels"></div></section><div class="table-scroll" tabindex="0" role="region" aria-label="Colaboradores ficticios"><table class="example-table"><thead><tr><th>Colaborador ficticio</th><th>Departamento</th><th>Nivel de ejemplo</th><th>Asistencia</th><th>Avance</th><th>Resultado</th></tr></thead><tbody id="company-people"></tbody></table></div><div class="company-chart">');
 page.body+='<section class="container section"><h2>El inglés también trabaja contigo.</h2><p>Guías para preparar entrevistas, conducir reuniones y describir funciones profesionales.</p><a class="button dark" href="'+a('/aprende/ingles-profesional/')+'">Explora inglés profesional</a></section>';
 }
-if(route==='/'){page.body=page.body.replace('<div class="hero-copy">','<div class="hero-copy">'+badge(a));page.body=page.body.replace('<section class="section container" id="encuentra-tu-curso">',pillars()+'<section class="section container" id="encuentra-tu-curso">');page.body=page.body.replace('<section class="scholarship-band">',socialHub(a)+partnerships(a)+community(a)+blogBridge(a)+'<section class="scholarship-band">');}
 if(route==='/becas-y-convenios/')page.body=page.body.replace('<section class="section container scholarship-options">',partnerships(a)+'<section class="section container scholarship-options">');
 if(route==='/nosotros/')page.body+=anniversaryStory(a)+community(a)+pillars()+testimonials(a);
 if(route==='/blog/')page.body+=socialHub(a);
-if(route==='/')page.body=page.body.replace('<section class="trust-section container">',testimonials(a)+'<section class="trust-section container">');
+
 if(route==='/empresas/')page.body+=partnerships(a);
 return page;}
 
