@@ -1,3 +1,5 @@
+> Referencia histórica de V1. Para el estado actual consulta CHANGELOG.md, EDITORIAL.md, seo/ y los resultados V2.
+
 # Resultados de control de calidad
 
 Fecha: **1 de diciembre de 2026, America/Mexico_City**. Los JSON automáticos registran su hora en UTC.

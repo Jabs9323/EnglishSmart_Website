@@ -1,1 +1,13 @@
-{"name":"englishsmart-website-redesign","private":true,"version":"1.0.0","type":"module","scripts":{"build":"node build.mjs","dev":"node build.mjs && node server.mjs","start":"node server.mjs","test":"node --test tests/content.test.mjs"}}
+{
+  "name": "englishsmart-website-redesign",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/content.test.mjs tests/growth.test.mjs",
+    "test:growth": "node tests/growth-browser.mjs"
+  }
+}

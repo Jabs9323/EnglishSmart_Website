@@ -1,3 +1,5 @@
+> Referencia histórica de V1. Para el estado actual consulta CHANGELOG.md, EDITORIAL.md, seo/ y los resultados V2.
+
 # Inventario de mejoras aplicadas
 
 | Área | Implementación en el producto |

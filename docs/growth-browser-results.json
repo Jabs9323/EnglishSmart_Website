@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02T00:01:06.162Z",
+  "checks": [
+    "Búsqueda him encuentra guía y ejercicio relacionado",
+    "Tolerancia a un error ortográfico",
+    "Filtros por nivel, habilidad, formato, estado vacío y recuperación",
+    "Las 15 guías permiten completar práctica con explicación y resultado correcto",
+    "Favoritos persisten y el repaso se descarga",
+    "Student Zone recupera guías, favoritos, metas y progreso por habilidad",
+    "Recomendador orienta programas profesionales, particulares y exámenes",
+    "Dashboard filtra colaboradores y periodo; métricas y CSV de 22 registros coinciden",
+    "Menús desplegables en seis resoluciones y Escape",
+    "Índice móvil desplegable y navegación al ejercicio",
+    "Audio de guía estable al guardar",
+    "Respuestas incorrectas reciben explicación educativa",
+    "Borrado de progreso también elimina favoritos e historial V2"
+  ],
+  "errors": []
+}

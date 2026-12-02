@@ -1,0 +1,34 @@
+# EnglishSmart Website V2 · 1 de diciembre de 2026
+
+## Conservado
+
+Las 30 rutas publicadas, programas, evaluación de ocho preguntas, nueve actividades, conversaciones, tres audios, formulario demostrativo y progreso local. Sin migración tecnológica ni cambios al dominio institucional.
+
+## Mejorado
+
+Propuesta comercial, CTA, navegación móvil/teclado y contenido institucional verificado: máximo de 12 alumnos, unidades, evaluaciones, presentaciones y métodos de pago. Cuatro artículos existentes ampliados sin cambiar sus URLs. Dashboard con filtros y CSV coherentes con sus 48 registros ficticios.
+
+## Agregado
+
+EnglishSmart Aprende, ocho pilares, 15 guías originales con tablas y quizzes, búsqueda entre 29 recursos, tolerancia ortográfica, filtros, índice editorial, lectura, favoritos, descarga de repaso, copia de ejemplos, historial, metas, recomendaciones y asesor de programas sin datos personales.
+
+El espacio de podcast conecta la presentación institucional y práctica propia de listening. No se inventan episodios ni se reproducen audios institucionales sin permisos.
+
+## SEO y documentación
+
+52 rutas estáticas, Article, BreadcrumbList, ItemList, OG por artículo y metadatos por ambiente. No se inventan autores o valoraciones. Se permite leer noindex del demo mediante rastreo. Pilares, guías, ejercicios, cursos y evaluación se enlazan sin páginas duplicadas para filtros. Investigación, fuentes, inventario y calendario de seis meses en docs/seo/.
+
+## Validación real
+
+- Nueve pruebas estructurales aprobadas.
+- 52 rutas en 360, 390, 768, 1024, 1366 y 1920 px: cero errores de consola, imágenes rotas o desbordamientos en ejecución final.
+- Axe: cero infracciones automáticas en páginas comprobadas; no es una certificación WCAG ni prueba con lectores de pantalla reales.
+- Evaluación completa, nueve actividades, audios, persistencia, contacto, filtros y CSV anteriores comprobados.
+- Las 15 prácticas editoriales, búsqueda, favoritos, metas, recomendador, índice móvil y CSV filtrado comprobados.
+- Configuración demo/producción comprobada localmente sin publicar en dominio institucional.
+- Archivo independiente: búsqueda y favoritos funcionan sin solicitudes externas.
+- Mediciones y condiciones de laboratorio en docs/. No se declara puntuación Lighthouse ni INP de campo.
+
+## Pendiente
+
+Revisión lingüística e institucional, autoría real, feed/episodios y permisos de podcast, condiciones comerciales, validación externa del marcado y medición con usuarios reales. Sin acceso a Search Console, Keyword Planner o herramientas de volumen: prioridades SEO cualitativas y revisables, sin promesas de posiciones.
