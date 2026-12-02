@@ -28,7 +28,7 @@ Node.js 20 o posterior. No requiere instalar dependencias para generar o servir 
 
 GitHub Actions → Publicar demostración EnglishSmart → Run workflow → elegir la rama que se quiere publicar. El workflow configura SITE_ENV=demo y SITE_URL con el repositorio. Comprueba su resultado antes de compartir.
 
-El demo puede publicarse desde la rama V2 sin fusionar main. La versión anterior permanece en el historial. El dominio englishsmart.com.mx no se modifica.
+La protección del entorno github-pages permite publicar desde main. Integra la rama V2 y ejecuta el workflow en main; no cambies esa protección para publicar ramas de trabajo. La versión anterior permanece en el historial y la rama V2 se conserva. El dominio englishsmart.com.mx no se modifica.
 
 ## Ambientes y SEO
 
@@ -61,3 +61,4 @@ No hay autenticación, sincronización, expediente académico ni backend. El for
 Sin rastreadores: los eventos del demo permanecen en memoria. No hay autores, revisores, volúmenes de búsqueda, rankings ni métricas comerciales inventados. El contenido requiere revisión institucional. No se verificaron catálogo de episodios, feed ni permisos de podcast: se enlaza su presentación y se ofrecen audios propios, identificados por separado.
 
 Fotografías de Unsplash como referencia, sin representar docentes o alumnos reales. Las fuentes heredadas tienen extensión .woff2 pero bytes TrueType y se declaran con su formato real. Procedencia y licencias: docs/FUENTES-Y-CONTENIDO.md.
+
