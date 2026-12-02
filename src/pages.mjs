@@ -1,4 +1,4 @@
-import {badge,pillars,socialHub,partnerships,community,blogBridge,testimonials} from './v3.mjs';
+import {badge,pillars,socialHub,partnerships,community,blogBridge,testimonials,anniversaryStory} from './v3.mjs';
 import {learningRoutes,renderLearning,learningTeaser,academicFacts} from './learning.mjs';
 import {institution as info,courses,levels,faqs,articles,originalPosts,activities} from './data.mjs';
 import {icon,btn,eyebrow,pill,image,esc} from './components.mjs';
@@ -51,9 +51,9 @@ page.body=page.body.replace('<button class="button outline" id="export-company">
 page.body=page.body.replace('<div class="company-chart">','<section class="company-breakdown"><h3>Distribución por nivel · ejemplo</h3><div id="company-levels"></div></section><div class="table-scroll" tabindex="0" role="region" aria-label="Colaboradores ficticios"><table class="example-table"><thead><tr><th>Colaborador ficticio</th><th>Departamento</th><th>Nivel de ejemplo</th><th>Asistencia</th><th>Avance</th><th>Resultado</th></tr></thead><tbody id="company-people"></tbody></table></div><div class="company-chart">');
 page.body+='<section class="container section"><h2>El inglés también trabaja contigo.</h2><p>Guías para preparar entrevistas, conducir reuniones y describir funciones profesionales.</p><a class="button dark" href="'+a('/aprende/ingles-profesional/')+'">Explora inglés profesional</a></section>';
 }
-if(route==='/'){page.body=page.body.replace('<div class="hero-copy">','<div class="hero-copy">'+badge());page.body=page.body.replace('<section class="section container" id="encuentra-tu-curso">',pillars()+'<section class="section container" id="encuentra-tu-curso">');page.body=page.body.replace('<section class="scholarship-band">',socialHub(a)+partnerships(a)+community(a)+blogBridge(a)+'<section class="scholarship-band">');}
+if(route==='/'){page.body=page.body.replace('<div class="hero-copy">','<div class="hero-copy">'+badge(a));page.body=page.body.replace('<section class="section container" id="encuentra-tu-curso">',pillars()+'<section class="section container" id="encuentra-tu-curso">');page.body=page.body.replace('<section class="scholarship-band">',socialHub(a)+partnerships(a)+community(a)+blogBridge(a)+'<section class="scholarship-band">');}
 if(route==='/becas-y-convenios/')page.body=page.body.replace('<section class="section container scholarship-options">',partnerships(a)+'<section class="section container scholarship-options">');
-if(route==='/nosotros/')page.body+=community(a)+pillars()+testimonials(a);
+if(route==='/nosotros/')page.body+=anniversaryStory(a)+community(a)+pillars()+testimonials(a);
 if(route==='/blog/')page.body+=socialHub(a);
 if(route==='/')page.body=page.body.replace('<section class="trust-section container">',testimonials(a)+'<section class="trust-section container">');
 if(route==='/empresas/')page.body+=partnerships(a);
