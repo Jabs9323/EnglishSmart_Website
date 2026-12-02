@@ -1,3 +1,4 @@
+import {badge,pillars,socialHub,partnerships,community,blogBridge} from './v3.mjs';
 import {learningRoutes,renderLearning,learningTeaser,academicFacts} from './learning.mjs';
 import {institution as info,courses,levels,faqs,articles,originalPosts,activities} from './data.mjs';
 import {icon,btn,eyebrow,pill,image,esc} from './components.mjs';
@@ -35,7 +36,7 @@ function renderOriginalPage(route,{link,asset}){
 }
 
 export const routes=[...new Set([...originalRoutes,...learningRoutes])];
-export function renderPage(route,ctx){const learning=renderLearning(route,ctx);if(learning)return learning;const page=renderOriginalPage(route,ctx),a=ctx.link;
+export function renderPage(route,ctx){const learning=renderLearning(route,ctx);if(learning){if(route==='/aprende/')learning.body+=socialHub(ctx.link)+blogBridge(ctx.link);if(route.startsWith('/blog/'))learning.body+=blogBridge(ctx.link);return learning;}const page=renderOriginalPage(route,ctx),a=ctx.link;
 if(route==='/'){
 page.body=page.body.replace('Aprende inglés con metodología canadiense, profesores expertos y clases diseñadas para la vida real.','Cursos de inglés en línea para la vida y el trabajo. Clases en vivo, metodología canadiense y atención cercana.').replace('Explora nuestros cursos','Encuentra tu curso ideal').replace('class="button outline" href="'+a('/cursos/')+'"','class="button outline" href="'+a('/encuentra-tu-curso/')+'"').replace('<b>reducidos</b>','<b>hasta 12 alumnos</b>');
 page.body=page.body.replace('<section class="section container" id="encuentra-tu-curso">',learningTeaser(a)+'<section class="section container" id="encuentra-tu-curso">');
@@ -49,5 +50,11 @@ if(route==='/empresas/'){
 page.body=page.body.replace('<button class="button outline" id="export-company">','<label>Periodo<select id="company-period"><option value="6">Enero a junio</option><option value="3">Últimos tres meses</option></select></label><button class="button outline" id="export-company">');
 page.body=page.body.replace('<div class="company-chart">','<section class="company-breakdown"><h3>Distribución por nivel · ejemplo</h3><div id="company-levels"></div></section><div class="table-scroll" tabindex="0" role="region" aria-label="Colaboradores ficticios"><table class="example-table"><thead><tr><th>Colaborador ficticio</th><th>Departamento</th><th>Nivel de ejemplo</th><th>Asistencia</th><th>Avance</th><th>Resultado</th></tr></thead><tbody id="company-people"></tbody></table></div><div class="company-chart">');
 page.body+='<section class="container section"><h2>El inglés también trabaja contigo.</h2><p>Guías para preparar entrevistas, conducir reuniones y describir funciones profesionales.</p><a class="button dark" href="'+a('/aprende/ingles-profesional/')+'">Explora inglés profesional</a></section>';
-}return page;}
+}
+if(route==='/'){page.body=page.body.replace('<div class="hero-copy">','<div class="hero-copy">'+badge());page.body=page.body.replace('<section class="section container" id="encuentra-tu-curso">',pillars()+'<section class="section container" id="encuentra-tu-curso">');page.body=page.body.replace('<section class="scholarship-band">',socialHub(a)+partnerships(a)+community(a)+blogBridge(a)+'<section class="scholarship-band">');}
+if(route==='/becas-y-convenios/')page.body=page.body.replace('<section class="section container scholarship-options">',partnerships(a)+'<section class="section container scholarship-options">');
+if(route==='/nosotros/')page.body+=community(a)+pillars();
+if(route==='/blog/')page.body+=socialHub(a);
+if(route==='/empresas/')page.body+=partnerships(a);
+return page;}
 

@@ -1,3 +1,8 @@
+# V3 incremental — 2026-12-01
+
+- Campaña anticipada, pilares, comunidad, enlaces sociales, blog y convenios de referencia.
+- Pendientes de autorización y validación documentados en docs/V3-IMPLEMENTACION.md.
+
 # EnglishSmart Website V2 · 1 de diciembre de 2026
 
 ## Conservado
