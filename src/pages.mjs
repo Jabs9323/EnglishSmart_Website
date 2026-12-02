@@ -1,4 +1,4 @@
-import {badge,pillars,socialHub,partnerships,community,blogBridge} from './v3.mjs';
+import {badge,pillars,socialHub,partnerships,community,blogBridge,testimonials} from './v3.mjs';
 import {learningRoutes,renderLearning,learningTeaser,academicFacts} from './learning.mjs';
 import {institution as info,courses,levels,faqs,articles,originalPosts,activities} from './data.mjs';
 import {icon,btn,eyebrow,pill,image,esc} from './components.mjs';
@@ -53,8 +53,9 @@ page.body+='<section class="container section"><h2>El inglés también trabaja c
 }
 if(route==='/'){page.body=page.body.replace('<div class="hero-copy">','<div class="hero-copy">'+badge());page.body=page.body.replace('<section class="section container" id="encuentra-tu-curso">',pillars()+'<section class="section container" id="encuentra-tu-curso">');page.body=page.body.replace('<section class="scholarship-band">',socialHub(a)+partnerships(a)+community(a)+blogBridge(a)+'<section class="scholarship-band">');}
 if(route==='/becas-y-convenios/')page.body=page.body.replace('<section class="section container scholarship-options">',partnerships(a)+'<section class="section container scholarship-options">');
-if(route==='/nosotros/')page.body+=community(a)+pillars();
+if(route==='/nosotros/')page.body+=community(a)+pillars()+testimonials(a);
 if(route==='/blog/')page.body+=socialHub(a);
+if(route==='/')page.body=page.body.replace('<section class="trust-section container">',testimonials(a)+'<section class="trust-section container">');
 if(route==='/empresas/')page.body+=partnerships(a);
 return page;}
 
