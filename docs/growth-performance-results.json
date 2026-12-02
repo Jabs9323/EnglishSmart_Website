@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-02T00:06:44.411Z",
+  "classification": "Laboratorio local, no Lighthouse ni datos de campo",
+  "conditions": {
+    "viewport": "390x844",
+    "cpuSlowdown": 4,
+    "latencyMs": 100,
+    "downloadBytesPerSecond": 200000,
+    "cache": false,
+    "samplesPerPage": 1
+  },
+  "samples": [
+    {
+      "route": "/",
+      "lcp": 2456,
+      "cls": 0,
+      "transferBytes": 780457
+    },
+    {
+      "route": "/cursos/ingles-general/",
+      "lcp": 2088,
+      "cls": 0,
+      "transferBytes": 635309
+    },
+    {
+      "route": "/blog/",
+      "lcp": 1800,
+      "cls": 0,
+      "transferBytes": 696973
+    },
+    {
+      "route": "/aprende/gramatica-ingles/",
+      "lcp": 1792,
+      "cls": 0,
+      "transferBytes": 596269
+    },
+    {
+      "route": "/aprende/guias/he-him-his/",
+      "lcp": 1840,
+      "cls": 0,
+      "transferBytes": 596269
+    },
+    {
+      "route": "/student-zone/actividad/listening/",
+      "lcp": 1560,
+      "cls": 0.0011207431227355112,
+      "transferBytes": 547769
+    },
+    {
+      "route": "/evaluacion-de-nivel/",
+      "lcp": 1624,
+      "cls": 0,
+      "transferBytes": 499161
+    },
+    {
+      "route": "/student-zone/",
+      "lcp": 1720,
+      "cls": 0,
+      "transferBytes": 644417
+    },
+    {
+      "route": "/empresas/",
+      "lcp": 1988,
+      "cls": 0,
+      "transferBytes": 665203
+    }
+  ],
+  "limits": "INP no medido; sin Lighthouse instalado ni CrUX/Search Console. No extrapolar resultados a móviles o hosting reales."
+}

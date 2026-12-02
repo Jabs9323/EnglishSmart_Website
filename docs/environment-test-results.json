@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-02T00:03:38.541Z",
+  "production": {
+    "publicIndexable": true,
+    "privateNoindex": true,
+    "canonical": "https://approved.example",
+    "sitemapExcludesPrivate": true,
+    "articleOpenGraph": true
+  },
+  "deployment": "Prueba local en dominio reservado example, sin publicación productiva"
+}

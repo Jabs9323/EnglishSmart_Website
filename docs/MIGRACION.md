@@ -1,3 +1,5 @@
+> Referencia histórica de V1. Para el estado actual consulta CHANGELOG.md, EDITORIAL.md, seo/ y los resultados V2.
+
 # Preparación para producción
 
 Esta entrega es independiente. No modifica el sitio oficial ni el repositorio EnglishSmart_Demo. El archivo HTML independiente sirve para presentar y explorar; la versión modular generada en `dist/` es la base para un sitio con rutas completas.
