@@ -15,6 +15,18 @@ for(const [width,height] of [[360,800],[390,844],[768,1024],[1024,900],[1366,900
  }
 }
 checks.push('52 rutas verificadas en seis resoluciones; imágenes, H1 y consola revisados');
+for(const width of [360,768,1024,1366,1920]){
+  await page.setViewportSize({width,height:900});
+  await page.goto(base+'/');
+  const footer=await page.locator('.site-footer .container').boundingBox();
+  const panel=await page.locator('.v6-faq-close').boundingBox();
+  const faq=await page.locator('.faq-section').boundingBox();
+  if(!footer||!panel||!faq||Math.abs(footer.x-faq.x)>1||Math.abs(panel.x-faq.x)>1||Math.abs(panel.width-faq.width)>1)throw new Error('V10.0.1: márgenes del cierre incorrectos a '+width);
+  const columns=await page.locator('.footer-main').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+  if(columns!==(width>980?4:2))throw new Error('V10.0.1: columnas del footer incorrectas a '+width);
+  if(await page.locator('.footer-main>div').count()!==4)throw new Error('V10.0.1: grupos del footer incompletos');
+}
+checks.push('V10.0.1: alineación de cierre, contenedor y footer en cinco resoluciones');
 await writeFile(path.join(root,'docs/layout-results.json'),JSON.stringify({errors,overflows,badImages,a11y,networkErrors},null,2));
 await page.setViewportSize({width:1366,height:900});await page.goto(base+'/evaluacion-de-nivel/');await page.locator('#start-assessment').click();await page.locator('[data-assessment-next]').click();if(!(await page.locator('#assessment-error').textContent()))throw new Error('Evaluación incompleta aceptada');
 for(let i=0;i<assessment.length;i++){if(await page.locator('.feedback').count())throw new Error('Respuesta revelada durante evaluación');if(assessment[i].audio){await page.waitForFunction(()=>document.querySelector('audio').duration>0);await page.locator('audio').evaluate(async a=>{a.muted=true;await a.play();});}await page.locator('.assessment-option').nth(assessment[i].answer).click();if(assessment[i].audio&&await page.locator('audio').evaluate(a=>a.paused))throw new Error('Audio de evaluación se detuvo');await page.locator('[data-assessment-next]').click();}if(!(await page.locator('.score-pill b').textContent()).includes('100%'))throw new Error('Resultado evaluación incorrecto');const share=new URL(await page.locator('.v5-result a.button.primary').getAttribute('href'));if(!share.searchParams.get('text').includes('8 de 8'))throw new Error('Resultado WhatsApp incorrecto');await page.reload();await page.locator('#recover-assessment').click();if(!(await page.locator('.score-pill b').textContent()).includes('100%'))throw new Error('Persistencia incorrecta');await page.locator('#restart-assessment').click();if(!await page.locator('[data-assessment-next]').count())throw new Error('Reinicio incorrecto');checks.push('Evaluación, audio, resultado, WhatsApp, persistencia y reinicio');

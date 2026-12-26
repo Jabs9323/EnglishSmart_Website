@@ -16,11 +16,18 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="10.0.0"/);
+  assert.match(home,/name="englishsmart-release" content="10.0.1"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);
   const client=await readFile('dist/v3-client.js','utf8');
   assert.match(client,/dialog.showModal\(\)/);
   assert.match(client,/frame.remove\(\)/);
+});
+test('V10.0.1: footer has four distinct content groups and preserves the contact panel',async()=>{
+  const home=await readFile('dist/index.html','utf8');
+  for(const group of ['footer-brand','footer-explore','footer-contact','footer-community'])assert.ok(home.includes('class="'+group+'"'),group);
+  assert.match(home,/class="footer-community"><h2>Redes y podcast<\/h2><div class="footer-social">/);
+  assert.match(home,/class="v6-faq-close"><h2>¿Tienes dudas sobre nuestros cursos\?<\/h2><a class="button primary" href="\.\/contacto\/"/);
+  assert.match(home,/class="footer-podcast"/);
 });

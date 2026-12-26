@@ -1,3 +1,7 @@
+# EnglishSmart ONE V10.0.1 · 26 de diciembre de 2026
+
+- Ajuste del cierre del inicio y del pie de página compartido: márgenes comunes, llamada a la acción contenida, cuatro grupos de información y distribución adaptativa.
+
 # EnglishSmart ONE V10 · 26 de diciembre de 2026
 
 - Portada reorganizada por intención comercial: cuatro cursos, metodología visual, testimonios, trayectoria, convenios compactos, Aprende, podcast, blog y contacto.
