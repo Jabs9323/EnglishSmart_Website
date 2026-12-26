@@ -2,6 +2,15 @@ import {whatsapp,messages,collaborator} from './v5.mjs';
 import {esc} from './components.mjs';
 export const social={Instagram:'https://www.instagram.com/englishsmart.qro/',TikTok:'https://www.tiktok.com/@englishsmart.qro',Facebook:'https://www.facebook.com/EnglishSmartQro',YouTube:'https://www.youtube.com/playlist?list=PLF1l3R4TZe9za6nm7bXNH7ZrpOdFRvyNL'};
 export const podcastUrl='https://www.youtube.com/@CoffeeChismeConversations';
+// Verified on the official channel's Videos tab, 26 Dec 2026.
+export const podcastEpisodes=Object.freeze([
+ {id:'jt-D8Q2R9ss',episode:5,title:'Rompiendo barreras en la cancha y en la vida',guest:'Karla Padilla'},
+ {id:'vkIWfFhKi1w',episode:4,title:'Emprender desde el corazón y masculinidades positivas',guest:'Beto Valenzuela'},
+ {id:'pfMTs9eOihg',episode:3,title:'Todos los caminos llevan al AMOR',guest:'Ale Sánchez (Casa ALALMA)'},
+ {id:'4CCwjTk5wHw',episode:2,title:'¡Viva México... y las amigas!'},
+ {id:'Mub9RGpRino',episode:1,title:'¡De todo un poco!',guest:'Episodio piloto'}
+]);
+export const podcastSection=(heading="Coffee, Chisme & Conversations")=>`<section class="container section v3-testimonials v91-podcast" id="podcast-episodios"><h2>${esc(heading)}</h2><p>Disfruta los episodios del podcast de EnglishSmart: conversaciones sobre la vida, la cultura y el crecimiento personal.</p><div class="v3-video-grid">${podcastEpisodes.map(({id,episode,title,guest})=>`<article class="v3-video v91-podcast-card"><a class="v3-video-cover" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" aria-label="Ver episodio ${episode}: ${esc(title)} en YouTube"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" width="480" height="360" loading="lazy" alt="" referrerpolicy="no-referrer"><span aria-hidden="true">▶</span></a><div><p class="eyebrow">TEMPORADA 1 · EPISODIO ${episode}</p><h3>${esc(title)}</h3>${guest?`<p class="v91-podcast-guest">${esc(guest)}</p>`:''}<details><summary>Reproducir aquí</summary><button type="button" class="button outline" data-video="${id}" data-video-title="${esc('Coffee, Chisme & Conversations · '+title)}">Cargar video de YouTube</button><p class="small-note">Al cargar, conectas con YouTube.</p></details></div></article>`).join('')}</div><div class="actions"><a class="text-link" href="${podcastUrl}/videos" target="_blank" rel="noopener noreferrer">Ver todos los episodios en YouTube</a></div></section>`;
 export const anniversary={label:'20 años de trayectoria',headline:'20 Years Opening Doors Through English',source:'https://englishsmart.com.mx/celebrating-19-years-of-passion-purpose-and-possibility/'};
 // Only individually verified, authorized posts belong in this catalogue.
 export const posts=[];

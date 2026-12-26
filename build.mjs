@@ -5,7 +5,7 @@ import {learningIndex} from './src/learning.mjs';import {validateContent,lessons
 import {routes,renderPage} from './src/pages.mjs';import {institution} from './src/data.mjs';import {icon,esc} from './src/components.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),dist=path.join(root,'dist');
 const revision=process.env.GITHUB_SHA||'local';
-const release='9.0.0';
+const release='9.1.0';
 const production=process.env.SITE_ENV==='production';
 if(production&&!process.env.SITE_URL)throw new Error('Define SITE_URL con el dominio aprobado antes del build de producción.');
 const origin=(process.env.SITE_URL||'http://127.0.0.1:4180').replace(/\/$/,'');

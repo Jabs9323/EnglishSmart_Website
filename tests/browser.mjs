@@ -44,5 +44,21 @@ for(const width of [390,1366]){
   await page.waitForURL(base+'/student-zone/');
 }
 checks.push('V9: salida superior de Student Zone, saludo, enlace podcast y carga del audio en Business English en móvil y escritorio');
+for(const width of [390,1366]){
+  await page.setViewportSize({width,height:850});
+  await page.goto(base+'/');
+  const cards=page.locator('#podcast-episodios .v91-podcast-card');
+  if(await cards.count()!==5)throw new Error('V9.1: deben verse cinco episodios');
+  if(await page.locator('#testimonios .v3-video').count()!==3)throw new Error('V9.1: testimonios no conservados');
+  const first=cards.first();
+  await first.locator('summary').click();
+  await first.locator('[data-video]').click();
+  const frame=first.locator('iframe');
+  if(!(await frame.getAttribute('src')).endsWith('/jt-D8Q2R9ss'))throw new Error('V9.1: reproductor incorrecto');
+  await page.goto(base+'/aprende/podcast/');
+  if(await page.locator('#podcast-episodios .v91-podcast-card').count()!==5)throw new Error('V9.1: catálogo podcast incompleto');
+}
+checks.push('V9.1: cinco capítulos, testimonios preservados y carga bajo demanda en móvil y escritorio');
+
 const res=await page.goto(base+'/ruta-que-no-existe/');if(res.status()!==404)throw new Error('404 incorrecto');await loadImages();if(await page.locator('h1').count()!==1)throw new Error('Página 404 incorrecta');checks.push('404 con estado HTTP correcto y navegación propia');
 await writeFile(path.join(root,'docs/browser-results.json'),JSON.stringify({date:new Date().toISOString(),checks,errors,overflows,badImages,a11y,networkErrors:networkErrors.filter(x=>!x.url.includes('ruta-que-no-existe'))},null,2));console.log(JSON.stringify({checks,errors,overflows,badImages,a11yCount:a11y.length}));await browser.close();if(errors.length||overflows.length||badImages.some(x=>x.images.some(u=>u.startsWith(base+'/')))||a11y.length||networkErrors.some(x=>!x.url.includes('ruta-que-no-existe')))process.exitCode=1;

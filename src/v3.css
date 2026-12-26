@@ -31,3 +31,11 @@ html{scroll-behavior:smooth}#cursos,#conocenos,#convenios,#trayectoria,#inicio,#
 .one-home-link{display:inline-flex;align-items:center;min-height:44px;color:#a52232;font-weight:700;font-size:.85rem;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
 .one-home-link:focus-visible,.one-app-actions a:focus-visible{outline:2px solid #a52232;outline-offset:4px}
 @media(max-width:520px){.one-app-header>.container{gap:10px;padding-block:5px}.one-app-header .brand{width:88px;flex:none}.one-app-header img{width:88px}.one-app-actions{gap:2px 12px}.one-app-actions .text-link,.one-home-link{font-size:.78rem}}
+
+/* V9.1 · podcast episode cards use the testimonial video grid. */
+.v91-podcast-card{display:flex;flex-direction:column}
+.v91-podcast-card>div{display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.v91-podcast-card h3{font-size:1.15rem;line-height:1.4;margin:0 0 8px;overflow-wrap:break-word}
+.v91-podcast-guest{font-size:.9rem;color:#58697c;margin:0 0 12px}
+.v91-podcast-card details{margin-top:auto;width:100%}
+.v91-podcast-card .eyebrow{margin-bottom:14px}

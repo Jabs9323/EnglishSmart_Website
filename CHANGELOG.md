@@ -1,3 +1,8 @@
+# EnglishSmart ONE V9.1 · 26 de diciembre de 2026
+
+- Cinco episodios verificados de Coffee, Chisme & Conversations en la portada y en la página del podcast, con miniaturas de YouTube, tarjetas responsivas y reproductor bajo demanda.
+- Los testimonios de estudiantes y el resto de V9 se conservan.
+
 # EnglishSmart ONE V9 · 26 de diciembre de 2026
 
 - Ajustes solicitados por Miss Dany: retirada de la dirección física y mapa del sitio y metadatos; campaña de 20 años de trayectoria; iconos sociales con colores de marca; enlace directo al podcast Coffee, Chisme & Conversations.

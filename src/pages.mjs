@@ -1,5 +1,5 @@
 import {whatsapp,messages,aboutV5} from './v5.mjs';
-import {badge,pillars,socialHub,partnerships,community,blogBridge,testimonials,anniversaryStory} from './v3.mjs';
+import {badge,pillars,socialHub,partnerships,community,blogBridge,testimonials,podcastSection,anniversaryStory} from './v3.mjs';
 import {learningRoutes,renderLearning,learningTeaser,academicFacts} from './learning.mjs';
 import {institution as info,courses,levels,faqs,articles,originalPosts,activities} from './data.mjs';
 import {icon,btn,eyebrow,pill,image,esc} from './components.mjs';
@@ -46,7 +46,7 @@ const coursesSection='<section class="section container v6-courses" id="cursos">
 const partners=partnerships(a,false).replace('<section class="container section v3-partners v61-partners">','<section class="container section v3-partners v61-partners" id="convenios">');
 const blog='<section class="container section v3-blog-bridge v6-editorial"><h2>Blog EnglishSmart</h2><div class="v6-editorial-grid">'+articles.slice(0,3).map((x,i)=>'<article class="'+(i===0?'v6-featured':'')+'"><p class="v6-category">'+esc(x.category)+'</p><h3><a href="'+a('/blog/'+x.slug+'/')+'">'+esc(x.title)+'</a></h3><p>'+esc(x.excerpt)+'</p></article>').join('')+'</div><a class="text-link" href="'+a('/blog/')+'">Explora el blog</a>'+socialHub(a,true)+'</section>';
 const faq=pick('<section class="section container faq-section">').replace(/<p class="eyebrow">[^<]*<\/p>/,'').replace('</section>','<div class="v6-faq-close"><h2>Comienza tu próxima conversación en inglés.</h2><a class="button primary" href="'+a('/evaluacion-de-nivel/')+'">Evalúa tu inglés gratis</a><a class="text-link" href="'+whatsapp()+'">Habla con un asesor</a></div></section>');
-page.body=hero+pillars()+coursesSection+community(a)+partners+blog+testimonials(a)+faq;
+page.body=hero+pillars()+coursesSection+community(a)+partners+blog+podcastSection()+testimonials(a)+faq;
 }
 if(['/metodologia/','/niveles/'].includes(route))page.body+=academicFacts(a);
 if(route==='/nosotros/')page.body=page.body.replace('<section class="container about-story">','<section class="container institution-history"><p class="eyebrow">UNA HISTORIA DE CONEXIONES</p><h2>Una historia que sigue<br>abriendo conversaciones.</h2><p>En marzo de 2026, EnglishSmart dedicó una publicación a su 19.º aniversario: una historia de enseñanza, crecimiento y nuevas posibilidades. Conoce ese recorrido en la voz de la institución.</p><a href="https://englishsmart.com.mx/celebrating-19-years-of-passion-purpose-and-possibility/" target="_blank" rel="noopener">Leer la historia publicada por EnglishSmart</a></section><section class="container about-story">');
