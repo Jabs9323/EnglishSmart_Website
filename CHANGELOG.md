@@ -1,3 +1,7 @@
+# EnglishSmart ONE V10.0.3 · 26 de diciembre de 2026
+
+- Unifica la invitación de becas y convenios para personas y empresas en un solo bloque y un botón de información por WhatsApp; mantiene el enlace de navegación a la página de convenios.
+
 # EnglishSmart ONE V10.0.2 · 26 de diciembre de 2026
 
 - Reemplaza el selector público de empresa por una invitación a solicitar información personalizada; conserva logos y vía de contacto empresarial.

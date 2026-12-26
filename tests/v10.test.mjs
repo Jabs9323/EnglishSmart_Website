@@ -12,11 +12,11 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
   assert.match(home,/v10-partner-actions/);
   assert.doesNotMatch(home,/v61-benefits|v61-business/);
   assert.match(renderPage('/becas-y-convenios/',ctx).body,/v61-benefits/);
-  assert.match(renderPage('/becas-y-convenios/',ctx).body,/v61-business/);
+  assert.match(renderPage('/becas-y-convenios/',ctx).body,/v10-partner-info/);
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="10.0.2"/);
+  assert.match(home,/name="englishsmart-release" content="10.0.3"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);
@@ -47,4 +47,12 @@ test('V10.0.2: personalized information without company selection; social links 
     assert.match(html,/class="footer-podcast"/);
   }
   assert.match(renderPage('/',ctx).body,/id="podcast-episodios"/);
+});
+test('V10.0.3: one shared partnership call to action for both audiences',()=>{
+  for(const route of ['/','/becas-y-convenios/']){
+    const body=renderPage(route,ctx).body;
+    assert.equal((body.match(/id="v10-partner-info"/g)||[]).length,1);
+    assert.match(body,/fortalecer tu inglés o capacitar a tu equipo/);
+    assert.doesNotMatch(body,/v10-partner-business|v61-business|Solicita información para tu empresa/);
+  }
 });
