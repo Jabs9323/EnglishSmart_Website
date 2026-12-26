@@ -8,7 +8,7 @@ await mkdir(path.join(root,'docs/screenshots'),{recursive:true});
 async function loadImages(){await page.locator('img').evaluateAll(imgs=>imgs.forEach(i=>i.loading='eager'));await page.evaluate(async()=>await Promise.all([...document.images].map(img=>img.decode().catch(()=>{}))));}
 for(const [width,height] of [[360,800],[390,844],[768,1024],[1024,900],[1366,900],[1920,1080]]){
  await page.setViewportSize({width,height});
- for(const route of routes){await page.goto(base+route,{waitUntil:'load'});await loadImages();if(await page.locator('h1').count()!==1)throw new Error('H1 incorrecto '+route);if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))overflows.push({width,route});const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));if(broken.length)badImages.push({width,route,images:broken});
+ for(const route of routes){await page.goto(base+route,{waitUntil:'load'});if(route==='/student-zone/')await page.waitForURL(base+'/aprende/#practica');await loadImages();if(await page.locator('h1').count()!==1)throw new Error('H1 incorrecto '+route);if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))overflows.push({width,route});const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));if(broken.length)badImages.push({width,route,images:broken});
   const key=route==='/'?'inicio':route.split('/').filter(Boolean).join('-');if((width===1366||width===390)&&!process.env.SKIP_SCREENSHOTS)await page.screenshot({path:path.join(root,`docs/screenshots/${key}-${width}.png`),fullPage:true});
   if(route==='/'&&!process.env.SKIP_SCREENSHOTS)await page.screenshot({path:path.join(root,`docs/screenshots/inicio-${width}.png`),fullPage:true});
   if(width===1366&&process.env.AXE_CORE_PATH){await page.addScriptTag({path:process.env.AXE_CORE_PATH});const result=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));a11y.push(...result.violations.map(v=>({route,id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,html:n.html,summary:n.failureSummary}))})));}
@@ -31,7 +31,7 @@ await writeFile(path.join(root,'docs/layout-results.json'),JSON.stringify({error
 await page.setViewportSize({width:1366,height:900});await page.goto(base+'/evaluacion-de-nivel/');await page.locator('#start-assessment').click();await page.locator('[data-assessment-next]').click();if(!(await page.locator('#assessment-error').textContent()))throw new Error('Evaluación incompleta aceptada');
 for(let i=0;i<assessment.length;i++){if(await page.locator('.feedback').count())throw new Error('Respuesta revelada durante evaluación');if(assessment[i].audio){await page.waitForFunction(()=>document.querySelector('audio').duration>0);await page.locator('audio').evaluate(async a=>{a.muted=true;await a.play();});}await page.locator('.assessment-option').nth(assessment[i].answer).click();if(assessment[i].audio&&await page.locator('audio').evaluate(a=>a.paused))throw new Error('Audio de evaluación se detuvo');await page.locator('[data-assessment-next]').click();}if(!(await page.locator('.score-pill b').textContent()).includes('100%'))throw new Error('Resultado evaluación incorrecto');const share=new URL(await page.locator('.v5-result a.button.primary').getAttribute('href'));if(!share.searchParams.get('text').includes('8 de 8'))throw new Error('Resultado WhatsApp incorrecto');await page.reload();await page.locator('#recover-assessment').click();if(!(await page.locator('.score-pill b').textContent()).includes('100%'))throw new Error('Persistencia incorrecta');await page.locator('#restart-assessment').click();if(!await page.locator('[data-assessment-next]').count())throw new Error('Reinicio incorrecto');checks.push('Evaluación, audio, resultado, WhatsApp, persistencia y reinicio');
 for(const [id,a] of Object.entries(activities)){await page.goto(base+'/student-zone/actividad/'+id+'/');await page.locator('button[type=submit]').click();if(!(await page.locator('#activity-error').textContent()))throw new Error('Actividad incompleta aceptada');if(a.audio){await page.waitForFunction(()=>document.querySelector('audio').duration>0);await page.locator('audio').evaluate(async a=>{a.muted=true;await a.play();});}for(let i=0;i<a.questions.length;i++)await page.locator(`input[data-question="${i}"][value="${a.questions[i][2]}"]`).check();if(a.audio&&await page.locator('audio').evaluate(a=>a.paused))throw new Error('Audio se detuvo al responder '+id);if(a.turns){for(let i=1;i<a.turns.length;i++)await page.locator('[data-next-turn]').click();if(await page.locator('#conversation>div').count()!==a.turns.length)throw new Error('Conversación incompleta');}await page.locator('button[type=submit]').click();if(!(await page.locator('.activity-result h2').textContent()).includes(String(a.questions.length)))throw new Error('Score incorrecto '+id);checks.push('Actividad '+id+': validación, resultado y audio estable cuando aplica');}
-await page.goto(base+'/student-zone/');await page.reload();if(await page.locator('.history-item').count()!==Object.keys(activities).length)throw new Error('Progreso no persistido');await page.screenshot({path:path.join(root,'docs/screenshots/student-zone-completado.png'),fullPage:true});checks.push('Progreso e historial de nueve actividades persisten tras recarga');
+await page.goto(base+'/aprende/#progreso');await page.reload();if(await page.locator('.history-item').count()!==Object.keys(activities).length)throw new Error('Progreso no persistido');await page.screenshot({path:path.join(root,'docs/screenshots/student-zone-completado.png'),fullPage:true});checks.push('Progreso e historial de nueve actividades persisten tras recarga');
 await page.goto(base+'/contacto/');await page.locator('#contact-goal').selectOption('Empezar desde cero');await page.locator('#contact-availability').selectOption('Por la tarde');const contact=new URL(await page.locator('#v5-contact').getAttribute('href'));if(contact.hostname!=='wa.me'||!contact.searchParams.get('text').includes('Por la tarde'))throw new Error('Mensaje de contacto incorrecto');checks.push('Contacto prepara mensaje WhatsApp sin enviar');
 await page.goto(base+'/cursos/');await page.locator('#course-goal').selectOption('particular');if(await page.locator('.course-card:visible').count()!==1)throw new Error('Explorador de cursos incorrecto');checks.push('Exploración de cursos por objetivo');
 await page.goto(base+'/recursos/');await page.locator('#resource-search').fill('zzznothing');if(!await page.locator('#resource-empty').isVisible())throw new Error('Estado vacío de recursos faltante');await page.locator('#reset-resource-filters').click();await page.locator('#resource-skill').selectOption('Listening');if(await page.locator('.resource-card:visible').count()!==1)throw new Error('Filtro habilidad incorrecto');checks.push('Búsqueda, filtros y estado vacío de recursos');
@@ -42,9 +42,10 @@ await page.setViewportSize({width:360,height:800});await page.goto(base+'/');awa
 for(const width of [390,1366]){
   await page.setViewportSize({width,height:850});
   await page.goto(base+'/student-zone/#perfil');
-  const exit=page.locator('.one-home-link');await exit.waitFor({state:'visible'});
+  await page.waitForURL(base+'/aprende/#perfil');
+  const exit=page.locator('.site-header .brand');await exit.waitFor({state:'visible'});
   const box=await exit.boundingBox();if(!box||box.y<0||box.y>120)throw new Error('Volver al inicio no está visible arriba');
-  if(await page.locator('.one-student-head h1').textContent()!=='Hello!')throw new Error('Saludo ficticio presente');
+  if(await page.locator('.one-student-head h2').textContent()!=='Hello!')throw new Error('Saludo ficticio presente');
   await exit.click();await page.waitForURL(base+'/');
   if(!await page.locator('a[href="https://www.youtube.com/@CoffeeChismeConversations"]').count())throw new Error('Podcast no enlazado');
   await page.goto(base+'/cursos/business-english/');
@@ -52,10 +53,18 @@ for(const width of [390,1366]){
   await page.waitForFunction(()=>document.querySelector('audio')?.duration>0);
   const media=await page.locator('audio').evaluate(a=>({src:a.currentSrc,duration:a.duration}));
   if(!media.src.endsWith('listening-v9.mp3')||media.duration<15)throw new Error('Audio de listening V9 incorrecto');
-  await page.locator('.one-app-actions a').filter({hasText:'Student Zone'}).click();
-  await page.waitForURL(base+'/student-zone/');
+  await page.locator('.one-app-actions a').filter({hasText:'EnglishSmart Aprende'}).click();
+  await page.waitForURL(base+'/aprende/#practica');
 }
-checks.push('V9: salida superior de Student Zone, saludo, enlace podcast y carga del audio en Business English en móvil y escritorio');
+checks.push('V11: redirección de Student Zone, regreso a Aprende, saludo, podcast y carga del audio en Business English en móvil y escritorio');
+await page.goto(base+'/aprende/');
+if(await page.locator('.learn-dashboard .one-practice-grid a').count()!==9)throw new Error('V11: prácticas incompletas');
+if(await page.locator('.learn-local-nav a').count()!==4)throw new Error('V11: navegación de aprendizaje incompleta');
+if(await page.locator('#main-navigation a').filter({hasText:'Student Zone'}).count())throw new Error('V11: acceso separado a Student Zone');
+await page.locator('.learn-local-nav a[href="#progreso"]').click();
+await page.waitForURL(base+'/aprende/#progreso');
+if(await page.locator('.history-item').count()!==9)throw new Error('V11: historial perdido al integrar el hub');
+checks.push('V11: catálogo, nueve actividades, progreso y biblioteca bajo un único acceso');
 for(const width of [390,1366]){
   await page.setViewportSize({width,height:850});
   await page.goto(base+'/');

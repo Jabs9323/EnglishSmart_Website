@@ -1,3 +1,8 @@
+# EnglishSmart ONE V11 · 26 de diciembre de 2026
+
+- Unifica EnglishSmart Aprende y Student Zone: una entrada principal, catálogo, nueve prácticas, metas, progreso, biblioteca y recomendaciones en /aprende/.
+- Mantiene las URL de actividades, redirige la entrada anterior conservando sus anclas y reutiliza ambas claves de almacenamiento local, sin borrar datos.
+
 # EnglishSmart ONE V10.0.3 · 26 de diciembre de 2026
 
 - Unifica la invitación de becas y convenios para personas y empresas en un solo bloque y un botón de información por WhatsApp; mantiene el enlace de navegación a la página de convenios.

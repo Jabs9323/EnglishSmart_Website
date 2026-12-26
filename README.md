@@ -1,16 +1,16 @@
-# EnglishSmart ONE V10
+# EnglishSmart ONE V11
 
 Rediseño institucional y centro de aprendizaje de EnglishSmart. Evolución incremental de V9.1, no sustitución del sitio institucional.
 
 - [Demostración](https://jabs9323.github.io/EnglishSmart_Website/)
 - [EnglishSmart Aprende](https://jabs9323.github.io/EnglishSmart_Website/aprende/)
-- [Student Zone](https://jabs9323.github.io/EnglishSmart_Website/student-zone/)
+- [Práctica y progreso](https://jabs9323.github.io/EnglishSmart_Website/aprende/#practica)
 - [Podcast](https://jabs9323.github.io/EnglishSmart_Website/aprende/podcast/)
 - Rama publicada: `main`. Punto de restauración V9.1: `0c426f7b041890534528fc461fb2093d4fd59407`.
 
 ## V10: experiencia y alcance
 
-52 rutas estáticas. Inicio con cuatro programas, metodología canadiense explicada visualmente, testimonios antes del contenido editorial, trayectoria, convenios compactos, Aprende y tres episodios recientes del podcast; los cinco episodios verificados siguen en el catálogo. Reproductor bajo demanda en un diálogo accesible, sin ampliar las tarjetas. Se conserva la evaluación, las nueve actividades de Student Zone, guías, búsqueda, favoritos, recomendador, progreso local, enlaces y audios de V9.
+52 rutas estáticas. Inicio con cuatro programas, metodología canadiense explicada visualmente, testimonios antes del contenido editorial, trayectoria, convenios compactos, Aprende y tres episodios recientes del podcast; los cinco episodios verificados siguen en el catálogo. Reproductor bajo demanda en un diálogo accesible, sin ampliar las tarjetas. Se conserva la evaluación, las nueve actividades integradas en EnglishSmart Aprende, guías, búsqueda, favoritos, recomendador, progreso local, enlaces y audios de V9.
 
 Convenios ofrece información personalizada por WhatsApp sin selector público de empresa ni detalles de tarifas especiales; la página interior conserva las opciones de estudio y capacitación empresarial. Las redes sociales y el podcast permanecen en el footer, sin repetir English in Action. La ruta /empresas/ sigue como compatibilidad, sin dashboard público. No se inventan precios, edades, resultados comerciales ni información docente.
 
@@ -28,7 +28,7 @@ Node.js 20 o posterior, sin dependencias para generar o servir el sitio.
 
 El workflow **Publicar demostración EnglishSmart** se ejecuta al actualizar main o manualmente. Genera dist/, ejecuta pruebas, publica en GitHub Pages y comprueba version.json contra el SHA publicado. Consultar las evidencias de navegador en Actions. El dominio englishsmart.com.mx no se modifica.
 
-La demostración mantiene noindex,nofollow; robots.txt permite que los buscadores lean esa instrucción. GitHub Pages no aplica _headers. La futura producción requiere SITE_ENV=production y SITE_URL con el dominio aprobado. Canonical, OG y sitemap comparten configuración; Student Zone, evaluación y 404 conservan noindex.
+La demostración mantiene noindex,nofollow; robots.txt permite que los buscadores lean esa instrucción. GitHub Pages no aplica _headers. La futura producción requiere SITE_ENV=production y SITE_URL con el dominio aprobado. Canonical, OG y sitemap comparten configuración; Las rutas antiguas de Student Zone, evaluación y 404 conservan noindex. La URL antigua de Student Zone redirige a Aprende; las URL de las actividades permanecen por compatibilidad.
 
 ## Arquitectura
 

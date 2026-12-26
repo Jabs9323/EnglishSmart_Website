@@ -16,7 +16,7 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="10.0.3"/);
+  assert.match(home,/name="englishsmart-release" content="11.0.0"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);
@@ -55,4 +55,25 @@ test('V10.0.3: one shared partnership call to action for both audiences',()=>{
     assert.match(body,/fortalecer tu inglés o capacitar a tu equipo/);
     assert.doesNotMatch(body,/v10-partner-business|v61-business|Solicita información para tu empresa/);
   }
+});
+test('V11: hub integrates catalog, practice, progress and library with one public entry',async()=>{
+  const h=renderPage('/',ctx).body;
+  assert.doesNotMatch(h,/>Student Zone<|Ir a Student Zone/);
+  assert.equal((h.match(/Comienza a aprender/g)||[]).length,1);
+  const hub=renderPage('/aprende/',ctx).body;
+  for(const id of ['inicio','explorar','practica','progreso','perfil','student-progress','student-stats','student-history','weekly-goal','learning-recommendation','learning-path-progress']){
+    assert.equal((hub.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+  }
+  assert.equal((hub.match(/data-learning-favorites/g)||[]).length,1);
+  assert.equal((hub.match(/data-learning-recent/g)||[]).length,1);
+  const dashboard=hub.match(/class="one-practice-grid">(.*?)<\/div>/s)[1];
+  assert.equal((dashboard.match(/\/student-zone\/actividad\//g)||[]).length,9);
+  assert.equal(renderPage('/student-zone/',ctx).body,hub);
+  const legacy=await readFile('dist/student-zone/index.html','utf8');
+  assert.match(legacy,/rel="canonical" href="[^"]*\/aprende\/"/);
+  const app=await readFile('dist/app.js','utf8');
+  assert.ok(app.includes("location.replace(url('/aprende/')+(location.hash||'#practica'))"));
+  assert.ok(app.includes('englishsmart-website-progress'));
+  const learning=await readFile('dist/hub.js','utf8');
+  assert.ok(learning.includes('englishsmart-learning-v2'));
 });

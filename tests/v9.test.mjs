@@ -16,13 +16,13 @@ test('V9 homepage and podcast link direct to the approved channel, with brand ic
   for(const route of ['/','/blog/','/aprende/podcast/'])assert.ok((await html(route)).includes(podcastUrl));
 });
 test('V9 focused routes include a visible top return link, without a fictional profile',async()=>{
-  for(const route of routes.filter(r=>r.startsWith('/student-zone/')||r==='/evaluacion-de-nivel/')){
+  for(const route of routes.filter(r=>r.startsWith('/student-zone/actividad/')||r==='/evaluacion-de-nivel/')){
     const header=(await html(route)).match(/<header[^>]*>(.*?)<\/header>/s)[1];
     assert.match(header,/class="one-home-link" href="(?:\.\.\/)+">← Volver al inicio/);
-    if(route.startsWith('/student-zone/actividad/'))assert.match(header,/>Student Zone<\/a>/);
+    if(route.startsWith('/student-zone/actividad/'))assert.match(header,/>EnglishSmart Aprende<\/a>/);
   }
-  const student=await html('/student-zone/');
-  assert.match(student,/<h1>Hello!<\/h1>/);
+  const student=await html('/aprende/');
+  assert.match(student,/<h2>Hello!<\/h2>/);
   assert.doesNotMatch(student,/Hello, Alex|Yellow 6|nivel ficticio/);
 });
 test('V9 replacement audio is linked, and the learning script and answer stay aligned',async()=>{
