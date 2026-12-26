@@ -1,3 +1,8 @@
+# EnglishSmart ONE V11.1 · 26 de diciembre de 2026
+
+- Blog editorial: sin migas de pan ni anuncio de Aprende al inicio, lecturas con filtros, episodio destacado con reproducción bajo demanda y enlace al catálogo completo.
+- Ajusta el servidor de previsualización para resolver los activos de la página 404 generada con la ruta de GitHub Pages.
+
 # EnglishSmart ONE V11.0.1 · 26 de diciembre de 2026
 
 - Ajustes adaptativos del centro de aprendizaje en celulares estrechos; tarjetas y controles sin anchos mínimos que excedan su contenedor.
