@@ -1,64 +1,48 @@
-# EnglishSmart Website V2
+# EnglishSmart ONE V10
 
-Evolución incremental: refinamiento visual, centro de aprendizaje y crecimiento orgánico.
+Rediseño institucional y centro de aprendizaje de EnglishSmart. Evolución incremental de V9.1, no sustitución del sitio institucional.
 
 - [Demostración](https://jabs9323.github.io/EnglishSmart_Website/)
 - [EnglishSmart Aprende](https://jabs9323.github.io/EnglishSmart_Website/aprende/)
-- Rama: `feature/premium-growth-content-hub`
+- [Student Zone](https://jabs9323.github.io/EnglishSmart_Website/student-zone/)
+- [Podcast](https://jabs9323.github.io/EnglishSmart_Website/aprende/podcast/)
+- Rama publicada: `main`. Punto de restauración V9.1: `0c426f7b041890534528fc461fb2093d4fd59407`.
 
-## Experiencia
+## V10: experiencia y alcance
 
-52 páginas estáticas. Se conservan las 30 rutas originales, cuatro programas, evaluación de ocho preguntas, nueve actividades educativas, tres audios originales, dashboard empresarial y progreso local.
+52 rutas estáticas. Inicio con cuatro programas, metodología canadiense explicada visualmente, testimonios antes del contenido editorial, trayectoria, convenios compactos, Aprende y tres episodios recientes del podcast; los cinco episodios verificados siguen en el catálogo. Reproductor bajo demanda en un diálogo accesible, sin ampliar las tarjetas. Se conserva la evaluación, las nueve actividades de Student Zone, guías, búsqueda, favoritos, recomendador, progreso local, enlaces y audios de V9.
 
-V2 incorpora 15 guías con ejemplos bilingües y quizzes dentro del artículo, ocho pilares, búsqueda entre 29 recursos, filtros, favoritos, historial de lectura, metas semanales, recomendador de cursos y menús accesibles. Los cuatro artículos originales se amplían en sus mismas URLs.
+Convenios conserva la selección de empresa y consulta por WhatsApp; la página interior incluye la información completa. La ruta /empresas/ sigue como compatibilidad, sin dashboard público. No se inventan precios, edades, resultados comerciales ni información docente.
 
-El dashboard comparte 48 colaboradores ficticios entre filtros de departamento y periodo, distribución por nivel, métricas, tabla y exportación CSV.
+## Ejecutar y comprobar
 
-## Ejecutar
+Node.js 20 o posterior, sin dependencias para generar o servir el sitio.
 
-Node.js 20 o posterior. No requiere instalar dependencias para generar o servir el sitio.
-
-- `npm run dev`: construir y abrir servidor en http://127.0.0.1:4180/.
+- `npm run dev`: construir y servir en http://127.0.0.1:4180/.
 - `npm run build`: generar dist/.
-- `npm test`: nueve comprobaciones estructurales.
-- `node portable.mjs`: regenerar EnglishSmart_Website.html junto a la carpeta del proyecto; incluye las 52 vistas y recursos sin servidor.
-- Iniciar-EnglishSmart.cmd: acceso local en Windows.
+- `npm test`: ejecutar las pruebas de contenido, rutas, versiones y regresión.
+- `node portable.mjs`: generar la vista HTML portátil a partir de dist/ (previsualización local; los servicios externos requieren conexión).
+- `tests/browser.mjs` y `tests/growth-browser.mjs`: pruebas con Playwright. PLAYWRIGHT_MODULE, CHROME_PATH y AXE_CORE_PATH permiten especificar herramientas; SKIP_SCREENSHOTS=1 evita capturas.
 
-## Publicar
+## Publicación y ambientes
 
-GitHub Actions → Publicar demostración EnglishSmart → Run workflow → elegir la rama que se quiere publicar. El workflow configura SITE_ENV=demo y SITE_URL con el repositorio. Comprueba su resultado antes de compartir.
+El workflow **Publicar demostración EnglishSmart** se ejecuta al actualizar main o manualmente. Genera dist/, ejecuta pruebas, publica en GitHub Pages y comprueba version.json contra el SHA publicado. Consultar las evidencias de navegador en Actions. El dominio englishsmart.com.mx no se modifica.
 
-La protección del entorno github-pages permite publicar desde main. Integra la rama V2 y ejecuta el workflow en main; no cambies esa protección para publicar ramas de trabajo. La versión anterior permanece en el historial y la rama V2 se conserva. El dominio englishsmart.com.mx no se modifica.
+La demostración mantiene noindex,nofollow; robots.txt permite que los buscadores lean esa instrucción. GitHub Pages no aplica _headers. La futura producción requiere SITE_ENV=production y SITE_URL con el dominio aprobado. Canonical, OG y sitemap comparten configuración; Student Zone, evaluación y 404 conservan noindex.
 
-## Ambientes y SEO
+## Arquitectura
 
-Demo: todas las páginas contienen noindex,nofollow. robots.txt permite el rastreo para que los buscadores puedan leer esa instrucción. GitHub Pages no aplica _headers; la protección del demo depende de las etiquetas HTML.
+- src/pages.mjs: páginas y composición del inicio.
+- src/v3.mjs, src/v3.css, src/v3-client.js: componentes institucionales, tarjetas, convenios y reproductor.
+- src/data.mjs, src/content.mjs: catálogo de programas, actividades y contenido validado.
+- src/learning.mjs, src/hub.js: centro de aprendizaje y recursos.
+- src/app.js: evaluación, progreso local, navegación y contacto.
+- docs/EDITORIAL.md, docs/ARQUITECTURA-V2.md, docs/seo/: documentación de contenido, arquitectura y migración.
+- docs/VALIDACION-INSTITUCIONAL.md y docs/FUENTES-Y-CONTENIDO.md: validaciones y fuentes.
+- CHANGELOG.md: historial.
 
-Producción futura: SITE_ENV=production exige SITE_URL con el dominio aprobado. Evaluación, 404 y Student Zone mantienen noindex. Canonical, OG y sitemap usan la misma configuración. Se necesita aprobación institucional, privacidad, integración real de formularios, hosting y plan de migración antes de operar en el dominio oficial.
+## Límites y preparación institucional
 
-## Pruebas y evidencias
+No existe autenticación, sincronización, expediente académico ni backend. El contacto prepara un mensaje para WhatsApp que la persona puede revisar antes de enviarlo. Los resultados y recomendaciones son orientativos; favoritos y progreso se conservan únicamente en el navegador. No se inventan autores, revisores, rankings, métricas comerciales ni volúmenes de búsqueda. Los videos son enlaces/incrustaciones de YouTube, sin copiar sus archivos. Las fotografías de referencia no representan necesariamente a personal ni alumnos de EnglishSmart.
 
-Las suites tests/browser.mjs y tests/growth-browser.mjs utilizan Playwright. PLAYWRIGHT_MODULE, CHROME_PATH y AXE_CORE_PATH permiten indicar herramientas disponibles. SKIP_SCREENSHOTS=1 evita regenerar capturas en repeticiones. No se incluyen herramientas de pruebas en el sitio público.
-
-Resultados: docs/browser-results.json, docs/growth-browser-results.json, docs/environment-test-results.json y docs/growth-performance-results.json. Capturas locales: docs/screenshots/, docs/v2-screenshots/ y docs/v1-baseline/. El paquete local incluye las capturas; no son necesarias para el despliegue.
-
-## Contenido y arquitectura
-
-- src/content.mjs: catálogo estructurado y validación.
-- src/learning.mjs: plantillas editoriales, pilares, podcast y recomendador.
-- src/pages.mjs: páginas anteriores conservadas y ampliadas.
-- src/hub.js: interacciones de aprendizaje.
-- docs/EDITORIAL.md: publicar nuevas guías sin crear plantillas por página.
-- docs/ARQUITECTURA-V2.md: estructura, persistencia y riesgos.
-- docs/seo/: fuentes, investigación cualitativa, inventario, mapping y calendario de seis meses.
-- docs/VALIDACION-INSTITUCIONAL.md: información pendiente.
-- CHANGELOG.md: alcance y validación.
-
-## Límites
-
-No hay autenticación, sincronización, expediente académico ni backend. El formulario no envía solicitudes ni guarda contactos. Resultados y recomendaciones son orientativos. Favoritos y progreso se guardan solo en el navegador y se eliminan desde privacidad o Student Zone.
-
-Sin rastreadores: los eventos del demo permanecen en memoria. No hay autores, revisores, volúmenes de búsqueda, rankings ni métricas comerciales inventados. El contenido requiere revisión institucional. No se verificaron catálogo de episodios, feed ni permisos de podcast: se enlaza su presentación y se ofrecen audios propios, identificados por separado.
-
-Fotografías de Unsplash como referencia, sin representar docentes o alumnos reales. Las fuentes heredadas tienen extensión .woff2 pero bytes TrueType y se declaran con su formato real. Procedencia y licencias: docs/FUENTES-Y-CONTENIDO.md.
-
+Antes de operar en el dominio oficial: aprobación institucional de contenidos, derechos de imágenes y logos, revisión del audio, política de privacidad y tratamiento de datos, validación de servicios externos, accesibilidad con usuarios reales, hosting y plan SEO de migración.

@@ -5,14 +5,14 @@ import {learningIndex} from './src/learning.mjs';import {validateContent,lessons
 import {routes,renderPage} from './src/pages.mjs';import {institution} from './src/data.mjs';import {icon,esc} from './src/components.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),dist=path.join(root,'dist');
 const revision=process.env.GITHUB_SHA||'local';
-const release='9.1.0';
+const release='10.0.0';
 const production=process.env.SITE_ENV==='production';
 if(production&&!process.env.SITE_URL)throw new Error('Define SITE_URL con el dominio aprobado antes del build de producción.');
 const origin=(process.env.SITE_URL||'http://127.0.0.1:4180').replace(/\/$/,'');
 export function context(route){const depth=route.split('/').filter(Boolean).length,prefix=depth?'../'.repeat(depth):'./';return {link:r=>prefix+r.replace(/^\//,''),asset:n=>prefix+'assets/'+n,prefix};}
 export function documentFor(route){const {link:a,asset,prefix}=context(route),p=renderPage(route,{link:a,asset});const canonical=origin+(route==='/404/'?'/404.html':route==='/empresas/'?'/becas-y-convenios/':route);const privatePage=route.startsWith('/student-zone/')||route==='/evaluacion-de-nivel/'||route==='/404/'||route==='/empresas/';
 const student=route.startsWith('/student-zone/'),exam=route==='/evaluacion-de-nivel/',focused=student||exam;
-const menuGroups=[['Cursos','/#cursos'],['Conócenos','/#conocenos'],['Convenios','/#convenios'],['Blog','/blog/'],['Student Zone','/student-zone/']];
+const menuGroups=[['Cursos','/#cursos'],['Conócenos','/#conocenos'],['Convenios','/#convenios'],['Aprende','/aprende/'],['Blog','/blog/'],['Student Zone','/student-zone/']];
 const brand='<a class="brand" href="'+a('/')+'" aria-label="EnglishSmart, inicio"><img src="'+asset('logo.webp')+'" width="150" height="66" alt="EnglishSmart"></a>';
 const header=focused?`<header class="one-app-header"><div class="container">${brand}<nav class="one-app-actions" aria-label="Navegación superior">${student&&route!=='/student-zone/'?'<a class="text-link" href="'+a('/student-zone/')+'">Student Zone</a>':''}<a class="one-home-link" href="${a('/')}">← Volver al inicio</a></nav></div></header>`:`<header class="site-header one-header"><div class="container header-inner">${brand}<button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú">${icon('menu')}</button><nav id="main-navigation" aria-label="Navegación principal">${menuGroups.map(([label,url])=>`<div class="nav-group"><a href="${a(url)}" ${route===url?'aria-current="page"':''}>${label}</a></div>`).join('')}</nav><div class="header-actions"><a class="button primary" href="${a('/evaluacion-de-nivel/')}">Evalúate gratis</a></div></div></header>`;
 const appNav=student?`<nav class="one-bottom-nav" aria-label="Student Zone">${[['Inicio','inicio','book'],['Práctica','practica','check'],['Progreso','progreso','spark'],['Perfil','perfil','users']].map(([label,id,ic])=>`<a href="${a('/student-zone/#'+id)}">${icon(ic)}<span>${label}</span></a>`).join('')}</nav>`:'';

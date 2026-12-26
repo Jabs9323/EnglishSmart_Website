@@ -1,3 +1,10 @@
+# EnglishSmart ONE V10 · 26 de diciembre de 2026
+
+- Portada reorganizada por intención comercial: cuatro cursos, metodología visual, testimonios, trayectoria, convenios compactos, Aprende, podcast, blog y contacto.
+- Tres capítulos recientes en el inicio y catálogo completo de cinco episodios en la página dedicada.
+- Enlace directo a Aprende en la navegación, menos CTA redundantes y modal de video bajo demanda con cierre por teclado.
+- Conserva 52 rutas, funciones y ajustes de V9/V9.1; documentación actualizada y noindex de la demostración.
+
 # EnglishSmart ONE V9.1 · 26 de diciembre de 2026
 
 - Cinco episodios verificados de Coffee, Chisme & Conversations en la portada y en la página del podcast, con miniaturas de YouTube, tarjetas responsivas y reproductor bajo demanda.
