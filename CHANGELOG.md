@@ -1,3 +1,7 @@
+# EnglishSmart ONE V11.0.1 · 26 de diciembre de 2026
+
+- Ajustes adaptativos del centro de aprendizaje en celulares estrechos; tarjetas y controles sin anchos mínimos que excedan su contenedor.
+
 # EnglishSmart ONE V11 · 26 de diciembre de 2026
 
 - Unifica EnglishSmart Aprende y Student Zone: una entrada principal, catálogo, nueve prácticas, metas, progreso, biblioteca y recomendaciones en /aprende/.

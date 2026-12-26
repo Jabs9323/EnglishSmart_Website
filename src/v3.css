@@ -135,3 +135,25 @@ body[data-route="/"] .v11-learn{grid-template-columns:minmax(0,1.55fr) minmax(0,
 .learn-dashboard #perfil .button{margin-top:18px}
 .learn-dashboard .personal-columns>div{min-width:0}
 @media(max-width:600px){body[data-route="/"] .v11-learn{grid-template-columns:1fr}.v11-learn-features{border-left:0;border-top:1px solid #dfe5ea;padding:18px 0 0;gap:10px}.learn-dashboard{padding-block:24px}.learn-local-nav{gap:6px}.learn-local-nav a{padding:8px 10px;font-size:.8rem}}
+
+/* V11.0.1: keep the integrated dashboard within narrow phone viewports. */
+.learn-dashboard>section,.learn-dashboard .one-student-head>div,.learn-dashboard .one-continue>div,.learn-dashboard .one-practice-grid a,.learn-dashboard .student-stats>div{min-width:0}
+.learn-dashboard .one-practice-grid a span,.learn-dashboard .student-stats b,.learn-dashboard .personal-item,.learn-dashboard .path-progress-item,.learn-dashboard .history-item>div{overflow-wrap:anywhere;min-width:0}
+.learn-dashboard .skill-meter progress,.learn-dashboard .weekly-goal select{min-width:0;max-width:100%}
+.learn-dashboard .student-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.learn-dashboard .one-student-head .student-progress{flex-shrink:0}
+.learn-local-nav a{max-width:100%;white-space:normal}
+@media(max-width:900px){.learn-dashboard .student-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){
+  .learn-dashboard .one-practice-grid{grid-template-columns:1fr}
+  .learn-dashboard .one-continue{flex-direction:column;align-items:flex-start}
+  .learn-dashboard .one-continue .button{max-width:100%;white-space:normal}
+  .learn-dashboard .student-stats>div{padding:12px}
+  .learn-dashboard .skill-meter{grid-template-columns:minmax(0,80px) minmax(0,1fr)}
+  .learn-dashboard .weekly-goal label{min-width:0}
+  .learn-dashboard .empty-state{padding:20px}
+}
+@media(max-width:420px){
+  .hub-hero-layout>div{min-width:0}
+  .hub-hero h1{font-size:clamp(2rem,10vw,2.6rem);overflow-wrap:anywhere}
+}
