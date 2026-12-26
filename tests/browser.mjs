@@ -27,5 +27,22 @@ await page.goto(base+'/blog/');await page.locator('#blog-search').fill('zzznothi
 await page.goto(base+'/niveles/');await page.locator('[data-level-tab="0"]').focus();await page.keyboard.press('ArrowRight');if(await page.locator('[data-level-tab="1"]').getAttribute('aria-selected')!=='true')throw new Error('Tabs teclado incorrectos');checks.push('Pestañas de niveles operables por teclado');
 await page.goto(base+'/empresas/');if(await page.locator('#company-metrics').count())throw new Error('Dashboard público');await page.goto(base+'/becas-y-convenios/');await page.locator('#v3-company-select').selectOption('PepsiCo');if(!new URL(await page.locator('#v5-collaborator').getAttribute('href')).searchParams.get('text').includes('PepsiCo'))throw new Error('Convenio incorrecto');checks.push('Compatibilidad empresarial y mensaje de convenio');
 await page.setViewportSize({width:360,height:800});await page.goto(base+'/');await page.locator('.menu-toggle').click();if(!await page.locator('#main-navigation').isVisible())throw new Error('Menú móvil no abre');await page.keyboard.press('Escape');if(await page.locator('.menu-toggle').getAttribute('aria-expanded')!=='false')throw new Error('Menú móvil no cierra');checks.push('Menú móvil y cierre con Escape');
+for(const width of [390,1366]){
+  await page.setViewportSize({width,height:850});
+  await page.goto(base+'/student-zone/#perfil');
+  const exit=page.locator('.one-home-link');await exit.waitFor({state:'visible'});
+  const box=await exit.boundingBox();if(!box||box.y<0||box.y>120)throw new Error('Volver al inicio no está visible arriba');
+  if(await page.locator('.one-student-head h1').textContent()!=='Hello!')throw new Error('Saludo ficticio presente');
+  await exit.click();await page.waitForURL(base+'/');
+  if(!await page.locator('a[href="https://www.youtube.com/@CoffeeChismeConversations"]').count())throw new Error('Podcast no enlazado');
+  await page.goto(base+'/cursos/business-english/');
+  await page.locator('a[href*="actividad/listening/"]').first().click();
+  await page.waitForFunction(()=>document.querySelector('audio')?.duration>0);
+  const media=await page.locator('audio').evaluate(a=>({src:a.currentSrc,duration:a.duration}));
+  if(!media.src.endsWith('listening-v9.mp3')||media.duration<15)throw new Error('Audio de listening V9 incorrecto');
+  await page.locator('.one-app-actions a').filter({hasText:'Student Zone'}).click();
+  await page.waitForURL(base+'/student-zone/');
+}
+checks.push('V9: salida superior de Student Zone, saludo, enlace podcast y carga del audio en Business English en móvil y escritorio');
 const res=await page.goto(base+'/ruta-que-no-existe/');if(res.status()!==404)throw new Error('404 incorrecto');await loadImages();if(await page.locator('h1').count()!==1)throw new Error('Página 404 incorrecta');checks.push('404 con estado HTTP correcto y navegación propia');
 await writeFile(path.join(root,'docs/browser-results.json'),JSON.stringify({date:new Date().toISOString(),checks,errors,overflows,badImages,a11y,networkErrors:networkErrors.filter(x=>!x.url.includes('ruta-que-no-existe'))},null,2));console.log(JSON.stringify({checks,errors,overflows,badImages,a11yCount:a11y.length}));await browser.close();if(errors.length||overflows.length||badImages.some(x=>x.images.some(u=>u.startsWith(base+'/')))||a11y.length||networkErrors.some(x=>!x.url.includes('ruta-que-no-existe')))process.exitCode=1;

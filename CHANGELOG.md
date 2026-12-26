@@ -1,3 +1,10 @@
+# EnglishSmart ONE V9 · 26 de diciembre de 2026
+
+- Ajustes solicitados por Miss Dany: retirada de la dirección física y mapa del sitio y metadatos; campaña de 20 años de trayectoria; iconos sociales con colores de marca; enlace directo al podcast Coffee, Chisme & Conversations.
+- Student Zone: saludo genérico Hello!, sin nombre ni nivel ficticio y enlace persistente Volver al inicio, con retorno a Student Zone en las páginas de actividades.
+- Listening: nueva locución generada para el guion original de Emma, normalizada y comprimida a MP3. Conserva preguntas, respuestas y transcripción. Pendiente aprobación auditiva de Miss Dany.
+- Sin cambio del dominio oficial, autenticación ni persistencia de datos.
+
 # V3 incremental — 2026-12-01
 
 - Campaña anticipada, pilares, comunidad, enlaces sociales, blog y convenios de referencia.
