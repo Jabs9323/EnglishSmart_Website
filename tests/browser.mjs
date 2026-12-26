@@ -39,12 +39,12 @@ await page.goto(base+'/blog/');await page.locator('#blog-search').fill('zzznothi
 await page.locator('#blog-search').fill('');
 if(await page.locator('main .breadcrumbs,main .blog-hub-callout').count())throw new Error('V11.1: elementos redundantes en blog');
 if(await page.locator('.blog-article-grid .article-card').count()!==4)throw new Error('V11.1: lecturas incompletas');
-if(await page.locator('.blog-podcast-feature [data-video]').count()!==1)throw new Error('V11.1: episodio destacado ausente');
-await page.locator('.blog-podcast-feature [data-video]').click();
+if(await page.locator('#podcast .v91-podcast-card [data-video]').count()!==5)throw new Error('V11.1.1: episodios incompletos');
+await page.locator('#podcast .v91-podcast-card [data-video]').first().click();
 await page.locator('.v10-video-dialog iframe').waitFor();
 await page.keyboard.press('Escape');
 await page.locator('.v10-video-dialog').waitFor({state:'detached'});
-checks.push('V11.1: blog editorial, filtros, episodio destacado bajo demanda y cierre del reproductor');
+checks.push('V11.1: blog editorial, filtros, cinco episodios bajo demanda y cierre del reproductor');
 await page.goto(base+'/niveles/');await page.locator('[data-level-tab="0"]').focus();await page.keyboard.press('ArrowRight');if(await page.locator('[data-level-tab="1"]').getAttribute('aria-selected')!=='true')throw new Error('Tabs teclado incorrectos');checks.push('Pestañas de niveles operables por teclado');
 await page.goto(base+'/empresas/');if(await page.locator('#company-metrics').count())throw new Error('Dashboard público');await page.goto(base+'/becas-y-convenios/');if(await page.locator('#v3-company-select').count())throw new Error('Selector de empresa público');if(!new URL(await page.locator('#v10-partner-info').getAttribute('href')).searchParams.get('text').includes('más información'))throw new Error('Mensaje de información incorrecto');await page.goto(base+'/');if(await page.locator('#english-in-action,#v3-company-select').count())throw new Error('Secciones redundantes en inicio');if(await page.locator('.footer-community .v3-social-link').count()!==4)throw new Error('Redes del footer incompletas');checks.push('V10.0.2: convenios sin selector público, solicitud de información y redes conservadas en footer');
 await page.setViewportSize({width:360,height:800});await page.goto(base+'/');await page.locator('.menu-toggle').click();if(!await page.locator('#main-navigation').isVisible())throw new Error('Menú móvil no abre');await page.keyboard.press('Escape');if(await page.locator('.menu-toggle').getAttribute('aria-expanded')!=='false')throw new Error('Menú móvil no cierra');checks.push('Menú móvil y cierre con Escape');
