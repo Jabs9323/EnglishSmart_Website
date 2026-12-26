@@ -1,3 +1,8 @@
+# EnglishSmart ONE V10.0.2 · 26 de diciembre de 2026
+
+- Reemplaza el selector público de empresa por una invitación a solicitar información personalizada; conserva logos y vía de contacto empresarial.
+- Retira English in Action del inicio y blog para evitar duplicar las redes y el podcast, disponibles en el footer y catálogo.
+
 # EnglishSmart ONE V10.0.1 · 26 de diciembre de 2026
 
 - Ajuste del cierre del inicio y del pie de página compartido: márgenes comunes, llamada a la acción contenida, cuatro grupos de información y distribución adaptativa.

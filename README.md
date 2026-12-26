@@ -12,7 +12,7 @@ Rediseño institucional y centro de aprendizaje de EnglishSmart. Evolución incr
 
 52 rutas estáticas. Inicio con cuatro programas, metodología canadiense explicada visualmente, testimonios antes del contenido editorial, trayectoria, convenios compactos, Aprende y tres episodios recientes del podcast; los cinco episodios verificados siguen en el catálogo. Reproductor bajo demanda en un diálogo accesible, sin ampliar las tarjetas. Se conserva la evaluación, las nueve actividades de Student Zone, guías, búsqueda, favoritos, recomendador, progreso local, enlaces y audios de V9.
 
-Convenios conserva la selección de empresa y consulta por WhatsApp; la página interior incluye la información completa. La ruta /empresas/ sigue como compatibilidad, sin dashboard público. No se inventan precios, edades, resultados comerciales ni información docente.
+Convenios ofrece información personalizada por WhatsApp sin selector público de empresa ni detalles de tarifas especiales; la página interior conserva las opciones de estudio y capacitación empresarial. Las redes sociales y el podcast permanecen en el footer, sin repetir English in Action. La ruta /empresas/ sigue como compatibilidad, sin dashboard público. No se inventan precios, edades, resultados comerciales ni información docente.
 
 ## Ejecutar y comprobar
 
