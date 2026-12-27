@@ -1,3 +1,7 @@
+# EnglishSmart ONE V11.1.2 · 26 de diciembre de 2026
+
+- Retira el bloque final de lecturas institucionales y su enlace de práctica del blog; conserva los artículos con filtros y los cinco episodios del podcast.
+
 # EnglishSmart ONE V11.1.1 · 26 de diciembre de 2026
 
 - Blog: incorpora los cinco episodios de Coffee, Chisme & Conversations con las mismas tarjetas de video y reproducción bajo demanda de los testimonios; mantiene las lecturas y un solo enlace al catálogo.

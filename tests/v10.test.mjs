@@ -16,7 +16,7 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="11.1.1"/);
+  assert.match(home,/name="englishsmart-release" content="11.1.2"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);
@@ -80,7 +80,7 @@ test('V11: hub integrates catalog, practice, progress and library with one publi
 test('V11.1: blog prioritizes articles and features all five podcast episodes, without breadcrumb or promotional banner',()=>{
   const blog=renderPage('/blog/',ctx).body;
   assert.match(blog,/<h1>Blog <em>EnglishSmart\.<\/em><\/h1>/);
-  assert.doesNotMatch(blog,/class="breadcrumbs"|blog-hub-callout|English in Action/);
+  assert.doesNotMatch(blog,/class="breadcrumbs"|blog-hub-callout|English in Action|original-blog|original-post|blog-practice-link|Más lecturas de EnglishSmart/);
   assert.ok(blog.indexOf('id="articulos"')<blog.indexOf('id="podcast"'));
   assert.equal((blog.match(/data-article-search=/g)||[]).length,4);
   assert.equal((blog.match(/data-video=/g)||[]).length,5);
