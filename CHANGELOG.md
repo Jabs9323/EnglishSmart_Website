@@ -1,3 +1,7 @@
+# EnglishSmart ONE V11.1.3 · 26 de diciembre de 2026
+
+- Retira las migas de pan de la portada de EnglishSmart Aprende; conserva la navegación interna y las rutas de regreso de las actividades.
+
 # EnglishSmart ONE V11.1.2 · 26 de diciembre de 2026
 
 - Retira el bloque final de lecturas institucionales y su enlace de práctica del blog; conserva los artículos con filtros y los cinco episodios del podcast.

@@ -16,7 +16,7 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="11.1.2"/);
+  assert.match(home,/name="englishsmart-release" content="11.1.3"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);
@@ -61,6 +61,8 @@ test('V11: hub integrates catalog, practice, progress and library with one publi
   assert.doesNotMatch(h,/>Student Zone<|Ir a Student Zone/);
   assert.equal((h.match(/Comienza a aprender/g)||[]).length,1);
   const hub=renderPage('/aprende/',ctx).body;
+  assert.doesNotMatch(hub,/class="breadcrumbs"/);
+  assert.match(hub,/class="learn-local-nav"/);
   for(const id of ['inicio','explorar','practica','progreso','perfil','student-progress','student-stats','student-history','weekly-goal','learning-recommendation','learning-path-progress']){
     assert.equal((hub.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
   }
