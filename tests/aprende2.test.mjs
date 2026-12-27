@@ -1,0 +1,52 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {renderLearning,learningIndex} from '../src/learning.mjs';
+import {activities} from '../src/data.mjs';
+import {lessons,clusters} from '../src/content.mjs';
+import {recordPractice,knownAttempts,summarizeLearning} from '../src/learning-progress.mjs';
+const ctx={link:x=>x,asset:x=>'/assets/'+x};
+const body=renderLearning('/aprende/',ctx).body;
+test('Aprende 2.0: four unique panels, educational catalog with no duplicated items, and all routes',()=>{
+ const panels=[...body.matchAll(/id="([^"]+)" data-learn-panel/g)].map(m=>m[1]);
+ assert.deepEqual(panels,['inicio','explorar','progreso','perfil']);
+ assert.equal((body.match(/data-learn-nav=/g)||[]).length,4);
+ const ids=[...body.matchAll(/data-index-id="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(ids.length,25);assert.equal(new Set(ids).size,25);
+ assert.deepEqual(ids,learningIndex.filter(x=>x.type!=='Curso').map(x=>x.id));
+ assert.equal(lessons.length,15);assert.equal(Object.keys(activities).length,9);
+ assert.equal((body.match(/class="cluster-link"/g)||[]).length,clusters.length);
+ assert.match(body,/href="\/cursos\/">Conoce los cursos/);
+ assert.doesNotMatch(body,/Guías de esta edición|De la idea|TEMAS RECOMENDADOS|Mi biblioteca y recomendaciones/);
+ const level=body.match(/id="hub-level">([\s\S]*?)<\/select>/)[1];
+ for(const key of ['A1','A2','B1','B2'])assert.match(level,new RegExp('value="'+key+'"'));
+ assert.doesNotMatch(level,/C1|C2/);
+ assert.match(body,/<details class="aprende-advanced"><summary>Filtros avanzados/);
+});
+const now=new Date(2026,11,26,12);
+const iso=(day,hour=10)=>new Date(2026,11,day,hour).toISOString();
+test('Legacy latest results remain available, no invented history, repeated attempts improve personal best',()=>{
+ const legacy={score:2,total:5,time:iso(18)};
+ const old={grammar:legacy,assessment:{score:9,total:10,time:iso(25)}};
+ const first=summarizeLearning(old,{},activities,lessons,now);
+ assert.equal(first.attempts,1);assert.equal(first.completed,1);assert.equal(first.weekly,0);
+ const second=recordPractice(legacy,5,5,iso(23));
+ const third=recordPractice(second,3,5,iso(24));
+ const quiz=recordPractice(undefined,2,3,iso(25));
+ const s=summarizeLearning({...old,grammar:third},{[lessons[0].slug]:quiz},activities,lessons,now);
+ assert.equal(s.completed,1);assert.equal(s.guideCompleted,1);assert.equal(s.attempts,4);assert.equal(s.weekly,3);
+ const grammar=s.records.find(x=>x.id==='grammar');
+ assert.equal(grammar.last.score,3);assert.equal(grammar.best.score,5);assert.equal(grammar.attempts.length,3);
+ assert.deepEqual(legacy,{score:2,total:5,time:iso(18)});
+ assert.equal(knownAttempts(third).length,3);
+});
+test('Two submissions within same millisecond count as two, last score is the last appended',()=>{
+ const a=recordPractice(undefined,3,4,iso(25));const b=recordPractice(a,1,4,iso(25));
+ const s=summarizeLearning({grammar:b},{},activities,lessons,now);
+ assert.equal(s.completed,1);assert.equal(s.attempts,2);assert.equal(s.weekly,2);
+ assert.equal(s.records[0].last.score,1);assert.equal(s.records[0].best.score,3);
+});
+test('Weekly goal resets at Monday without losing historical attempts',()=>{
+ const a=recordPractice(undefined,1,3,iso(20));const b=recordPractice(a,2,3,iso(21));
+ const s=summarizeLearning({grammar:b},{},activities,lessons,now,5);
+ assert.equal(s.weekly,1);assert.equal(s.goal,5);assert.equal(s.attempts,2);
+});

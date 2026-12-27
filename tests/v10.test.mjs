@@ -16,7 +16,7 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="11.1.5"/);
+  assert.match(home,/name="englishsmart-release" content="12.0.0-rc.2"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);

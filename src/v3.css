@@ -180,3 +180,85 @@ body[data-route="/"] .v11-learn{grid-template-columns:minmax(0,1.55fr) minmax(0,
 
 /* V11.1.1: a full video collection in the blog, using the testimonial component. */
 body[data-route="/blog/"] #podcast{border-top:1px solid #dfe5ea;padding-block:clamp(32px,5vw,60px);margin-block:0}
+
+/* V12 review: consistent institutional rhythm without changing page structure. */
+.v12-hero-note{color:var(--muted);font-size:.92rem;line-height:1.5;margin:14px 0 0}
+.home-hero .hero-copy>.lead{line-height:1.65;max-width:530px}
+.home-hero .hero-copy .actions{align-items:stretch;flex-wrap:wrap}
+.home-hero .hero-copy .button,.course-hero .actions .button{min-height:48px;max-width:100%;white-space:normal}
+body[data-route="/"] .v6-course-grid,.one-public[data-route="/"] .v10-method .v3-grid{align-items:stretch}
+body[data-route="/"] .v6-course-grid article{display:flex;flex-direction:column}
+body[data-route="/"] .v6-course-grid article .one-wa{align-self:flex-start;margin-top:auto;padding-top:12px}
+body[data-route="/"] .v6-course-grid article .one-course{margin-bottom:10px}
+.v3-video{display:flex;flex-direction:column;min-width:0}
+.v3-video>div{display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.v3-video .v10-play{margin-top:auto;padding-top:10px;min-height:44px;text-align:left}
+.v3-video .eyebrow{line-height:1.5}
+.v3-video h3{line-height:1.38}
+.v3-video-cover{flex:none}
+.course-hero .split>div,.course-hero .split>figure,.v3-video>div{min-width:0}
+.course-hero .split>figure img{aspect-ratio:4/3;object-fit:cover;display:block;width:100%}
+.one-public main .section-heading h2{line-height:1.13}
+.one-public main .section-heading{gap:clamp(18px,3vw,32px)}
+.one-public main .actions{row-gap:12px}
+.one-public main .button{min-height:44px;max-width:100%;white-space:normal}
+.one-public main .button:focus-visible,.one-public main .text-link:focus-visible,.v10-play:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:540px){
+ .home-hero .hero-copy>.lead{line-height:1.65}
+ .v12-hero-note{margin-top:10px}
+ .one-public main .button{overflow-wrap:anywhere}
+ .v3-video>div{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.one-public main .button,.v3-video-cover{transition:none}}
+
+/* Aprende 2.0 — student space only, independent of public page styling. */
+.aprende-space{background:#f5f6f7;color:#192c40;min-height:65vh}
+.aprende-mast{background:#fff;border-bottom:1px solid #dfe4e8;padding:28px 0 0}
+.aprende-brand,.aprende-welcome,.aprende-card-heading,.aprende-catalog-heading,.aprende-course-note{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.aprende-brand h1{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2;letter-spacing:-.04em;margin:0}
+.aprende-brand p{font-size:.82rem;margin:6px 0 0;color:#526274}
+.aprende-space .learn-local-nav{gap:clamp(4px,2vw,24px);margin:24px 0 0;flex-wrap:nowrap;overflow-x:auto}
+.aprende-space .learn-local-nav a{border:none;border-radius:0;border-bottom:3px solid transparent;padding:10px 12px 13px;gap:9px;background:transparent;white-space:nowrap}
+.aprende-space .learn-local-nav a[aria-current=page]{border-color:#b82838;color:#b82838}
+.aprende-space .learn-local-nav .icon{width:19px;height:19px;flex:none}
+.aprende-content{padding-block:32px 56px}
+.aprende-panel{scroll-margin-top:105px}
+.aprende-welcome,.aprende-section-heading{margin-bottom:27px}
+.aprende-welcome h2,.aprende-section-heading h2{font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 7px}
+.aprende-welcome p,.aprende-section-heading p{margin:0;color:#526274}
+.aprende-home-grid,.aprende-progress-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+.aprende-card,.aprende-continue,.aprende-discover-card{background:white;border:1px solid #dfe4e8;border-radius:14px;padding:24px;min-width:0}
+.aprende-continue{background:#182c40;color:white;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:260px}
+.aprende-continue .learning-category{color:#e8b9bd}
+.aprende-continue h3{font-size:clamp(1.6rem,3.4vw,2.45rem);line-height:1.2;margin:14px 0 8px;color:white}
+.aprende-continue p{color:#e2e8ee;margin:0 0 9px}.aprende-continue .aprende-continue-meta{font-size:.82rem;margin-bottom:22px}
+.aprende-card-heading h3,.aprende-card-heading h2,.aprende-card h3{margin:0;line-height:1.3}
+.aprende-card-heading .text-link{flex-shrink:0;font-size:.8rem}
+.aprende-home-progress .student-progress{display:flex;justify-content:center;margin:14px 0;background:transparent}
+.aprende-home-progress .ring{background:conic-gradient(#b82838 var(--completion),#ecdce0 0);width:122px;height:122px;margin:0;padding:7px}
+.aprende-home-progress .ring>div{background:white}.aprende-home-progress .ring strong{font-size:1.8rem;color:#192c40;letter-spacing:-1px}.aprende-home-progress .ring strong span{font-size:.9rem;color:#526274;margin-left:2px}.aprende-home-progress .ring small{font-size:.67rem;color:#526274;max-width:89px;line-height:1.3}
+.aprende-week-mini{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:.85rem}.aprende-week-mini progress,.aprende-week-mini small{grid-column:1/-1}.aprende-space progress{width:100%;accent-color:#b82838;min-width:0}.aprende-week-mini small{color:#526274}
+.aprende-block{margin-top:36px}.aprende-block h2{font-size:clamp(1.25rem,2.5vw,1.65rem);margin-bottom:14px;line-height:1.3}.aprende-block>p{color:#526274}
+.aprende-space .one-practice-grid{gap:12px;margin:12px 0 0}.aprende-space .one-practice-grid a{background:white;min-width:0;min-height:62px;padding:15px}.aprende-space .one-practice-grid a:hover{border-color:#b82838;color:#b82838}.aprende-space .one-practice-grid a span{overflow-wrap:anywhere}
+.aprende-discover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}.aprende-discover-card{display:flex;align-items:flex-start;gap:16px}.aprende-discover-card .result-icon{flex:none;color:#b82838;font-weight:700}.aprende-discover-card h3{font-size:1.05rem;line-height:1.4;margin:8px 0}.aprende-discover-card p{color:#526274;font-size:.9rem;margin-bottom:12px}.aprende-discover-card:hover{border-color:#b82838}
+.aprende-space .hub-search{margin:0}.aprende-space .hub-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;background:none;margin-top:16px;gap:14px}.aprende-advanced{border-top:1px solid #e3e7ea;margin-top:20px;padding-top:14px}.aprende-advanced summary{cursor:pointer;font-weight:650;color:#192c40;min-height:36px}.aprende-filter-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}.aprende-filter-footer p{margin:0}.aprende-filter-footer button{flex-shrink:0}
+.aprende-catalog-heading{margin:28px 0 15px}.aprende-catalog-heading h3,.aprende-catalog-heading p{margin:0}
+.aprende-space .aprende-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0}
+.aprende-space .search-result{background:#fff;border:1px solid #dfe4e8;border-radius:12px;padding:20px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-content:start;align-items:start;min-width:0}
+.aprende-space .search-result h3{font-size:1.05rem;overflow-wrap:anywhere}.aprende-space .search-result p{font-size:.9rem;line-height:1.6}.aprende-space .search-result .result-open{grid-column:2;justify-self:start;font-size:.85rem}.aprende-space .result-icon{width:36px;height:36px}
+.aprende-space .cluster-grid{background:white;border-radius:12px;overflow:hidden}.aprende-space .cluster-link{min-width:0}
+.aprende-course-note{margin-top:32px;border-top:1px solid #dfe4e8;padding-top:20px}.aprende-course-note h3{font-size:1rem;margin:0 0 6px}.aprende-course-note p{font-size:.875rem;color:#526274;margin:0}
+.aprende-space .student-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 24px}.aprende-space .student-stats>div{background:white;border-radius:12px;min-width:0}.aprende-space .student-stats b{overflow-wrap:anywhere}
+.aprende-space .weekly-goal{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:none;margin:14px 0;padding:0}.aprende-space .weekly-goal label{min-width:0}.aprende-space .weekly-goal p{margin:0}
+.aprende-space .skill-meter{grid-template-columns:minmax(0,100px) minmax(0,1fr) auto;gap:8px}.aprende-space .skill-meter small{grid-column:auto;font-size:.72rem}
+.aprende-space .history-item{background:white;border:1px solid #dfe4e8;border-radius:10px;padding:18px;margin-bottom:9px}.aprende-history-item>div{min-width:0;overflow-wrap:anywhere}.aprende-history-scores{display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));gap:18px;text-align:center}.aprende-history-scores span{display:grid;gap:4px}.aprende-history-scores b{font-size:1rem;color:#192c40}
+.aprende-space .personal-columns{gap:18px}.aprende-space .personal-columns h3{margin:0 0 16px}.aprende-space .personal-item{overflow-wrap:anywhere}
+.aprende-space a:focus-visible,.aprende-space button:focus-visible,.aprende-space summary:focus-visible{outline:2px solid #b82838;outline-offset:3px}
+@media(max-width:850px){.aprende-home-grid,.aprende-progress-grid{grid-template-columns:1fr}.aprende-home-progress .student-progress{justify-content:flex-start}.aprende-space .student-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.aprende-mast{padding-top:20px}.aprende-brand{align-items:flex-start}.aprende-brand>.text-link{font-size:.7rem;max-width:100px;text-align:right}.aprende-space .learn-local-nav{justify-content:space-between;gap:2px;margin-top:16px}.aprende-space .learn-local-nav a{flex:1;flex-direction:column;gap:5px;padding:9px 4px;font-size:.72rem;white-space:normal;text-align:center;justify-content:center}.aprende-content{padding-block:22px 38px}.aprende-welcome{align-items:flex-start;flex-direction:column;gap:12px}.aprende-card,.aprende-discover-card{padding:18px}.aprende-discover,.aprende-space .aprende-results,.aprende-space .personal-columns{grid-template-columns:1fr}.aprende-space .one-practice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.aprende-space .one-practice-grid a{padding:10px;min-height:54px;font-size:.8rem}.aprende-card-heading{align-items:flex-start}.aprende-card-heading .text-link{white-space:normal;max-width:42%;text-align:right}.aprende-space .hub-filters select{font-size:.8rem;padding-left:8px}.aprende-filter-footer,.aprende-course-note{align-items:flex-start;flex-direction:column}.aprende-space .skill-meter{grid-template-columns:80px minmax(0,1fr);gap:5px 10px}.aprende-space .skill-meter small{grid-column:2}.aprende-space .history-item{align-items:flex-start;flex-direction:column;gap:12px}.aprende-history-scores{width:100%;text-align:left}.aprende-catalog-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){.aprende-space *{scroll-behavior:auto}}
+/* Keep the learner's own navigation available when scrolling the catalog. */
+.aprende-mast{position:sticky;top:66px;z-index:25}
+.aprende-panel,.aprende-space #practica,.aprende-space #rutas,.aprende-space #hub-results{scroll-margin-top:205px}
+@media(max-width:600px){.aprende-mast{top:60px}.aprende-panel,.aprende-space #practica,.aprende-space #rutas,.aprende-space #hub-results{scroll-margin-top:210px}}
+.aprende-history-record{background:#fff;border:1px solid #dfe4e8;border-radius:10px;margin-bottom:10px}.aprende-space .aprende-history-record .history-item{border:0;margin:0}.aprende-history-record details{border-top:1px solid #eef0f2;font-size:.85rem;padding:12px 18px}.aprende-history-record summary{cursor:pointer;color:#a51d2c;font-weight:600;min-height:28px}.aprende-history-record ol{margin:10px 0 0;padding-left:22px}.aprende-history-record li{padding:6px 0}.aprende-history-record li b{float:right;margin-left:12px}

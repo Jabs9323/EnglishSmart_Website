@@ -1,3 +1,9 @@
+# EnglishSmart ONE V12 RC1 · revisión privada
+
+- Refinamiento institucional: portada, cuatro cursos, CTA contextuales, textos de metodología, trayectoria, Aprende, podcast y contacto; preserva preguntas frecuentes, rutas, funciones e imágenes.
+- Ajustes visuales acotados de alineación, tamaños de acciones, tarjetas de video y lectura adaptable.
+- Fotografías institucionales reales pendientes de autorización. No publicado.
+
 # EnglishSmart ONE V11.1.5 · 26 de diciembre de 2026
 
 - Ajusta la respuesta sobre niveles: Beginner, Intermediate y Advanced, sin limitar la oferta a un intervalo del MCER.
@@ -103,3 +109,11 @@ El espacio de podcast conecta la presentación institucional y práctica propia 
 ## Pendiente
 
 Revisión lingüística e institucional, autoría real, feed/episodios y permisos de podcast, condiciones comerciales, validación externa del marcado y medición con usuarios reales. Sin acceso a Search Console, Keyword Planner o herramientas de volumen: prioridades SEO cualitativas y revisables, sin promesas de posiciones.
+
+## 12.0.0-rc.2 — Aprende 2.0 (revisión no publicada)
+- Espacio de aprendizaje con Inicio, Explorar, Mi progreso y Mi biblioteca.
+- Catálogo educativo de 25 recursos, ocho rutas y cursos separados del catálogo.
+- Filtros primarios y avanzados; niveles visibles calculados a partir del contenido.
+- Conservación del último resultado histórico y registro completo de nuevos intentos,
+  con meta semanal y mejor resultado por recurso.
+- Estilos aislados a Aprende; resto del sitio V12 RC1 sin cambios de contenido.

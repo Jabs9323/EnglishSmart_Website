@@ -1,7 +1,7 @@
 {
   "name": "englishsmart-website-redesign",
   "private": true,
-  "version": "11.1.5",
+  "version": "12.0.0-rc.2",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
