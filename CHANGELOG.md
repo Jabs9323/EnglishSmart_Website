@@ -1,3 +1,7 @@
+# EnglishSmart ONE V11.1.4 · 26 de diciembre de 2026
+
+- Reescribe las respuestas frecuentes con un tono cercano y datos contrastados con el sitio institucional: grupos de hasta 12, niveles A1–B2, métodos de pago y materiales. Mantiene las preguntas y la estructura, sin difundir tarifas ni promociones.
+
 # EnglishSmart ONE V11.1.3 · 26 de diciembre de 2026
 
 - Retira las migas de pan de la portada de EnglishSmart Aprende; conserva la navegación interna y las rutas de regreso de las actividades.
