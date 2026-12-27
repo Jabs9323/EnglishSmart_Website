@@ -1,3 +1,7 @@
+# EnglishSmart ONE V11.1.5 · 26 de diciembre de 2026
+
+- Ajusta la respuesta sobre niveles: Beginner, Intermediate y Advanced, sin limitar la oferta a un intervalo del MCER.
+
 # EnglishSmart ONE V11.1.4 · 26 de diciembre de 2026
 
 - Reescribe las respuestas frecuentes con un tono cercano y datos contrastados con el sitio institucional: grupos de hasta 12, niveles A1–B2, métodos de pago y materiales. Mantiene las preguntas y la estructura, sin difundir tarifas ni promociones.

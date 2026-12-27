@@ -16,7 +16,7 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="11.1.4"/);
+  assert.match(home,/name="englishsmart-release" content="11.1.5"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);
@@ -92,14 +92,15 @@ test('V11.1: blog prioritizes articles and features all five podcast episodes, w
   assert.match(blog,/id="blog-category"/);
 });
 
-test('V11.1.4: friendly FAQs preserve the questions and verified institutional details',()=>{
+test('V11.1.5: friendly FAQs preserve the questions and verified institutional details',()=>{
   const home=renderPage('/',ctx).body;
   const contact=renderPage('/contacto/',ctx).body;
   assert.equal(faqs.length,8);
   for(const [q,r] of faqs.slice(0,6)){assert.ok(home.includes(q));assert.ok(home.includes(r));}
   for(const [q,r] of faqs.slice(3,7)){assert.ok(contact.includes(q));assert.ok(contact.includes(r));}
   assert.match(home,/grupos de hasta 12 estudiantes/);
-  assert.match(home,/desde A1 hasta B2/);
+  assert.match(faqs[2][1],/Beginner, Intermediate y Advanced/);
+  assert.doesNotMatch(faqs[2][1],/\bA1\b|\bB2\b/);
   assert.match(home,/transferencia o depósito/);
   assert.doesNotMatch(home,/La oferta publicada de EnglishSmart|La demostración integrada|Las promociones anteriores no se presentan/);
 });
