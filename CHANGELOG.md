@@ -1,3 +1,8 @@
+# EnglishSmart ONE V12.2.1 · 29 de diciembre de 2026
+
+- Evaluación: tipografía nativa del sistema, espaciado explícito entre letras y estilos críticos incluidos en el HTML para evitar la compresión de títulos en navegadores móviles.
+- Comprueba inicio, preguntas y resultados con WebKit y Chromium en tamaños de pantalla móviles, incluso sin fuentes externas.
+
 # EnglishSmart ONE V12.2 · 29 de diciembre de 2026
 
 - Inicio: sección independiente de Inglés para empresas antes de Becas y convenios, con diez logotipos de clientes, contacto empresarial y enlace a los cursos.
