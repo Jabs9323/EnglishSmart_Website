@@ -16,7 +16,7 @@ test('V10: four courses, compact home and all key conversion paths',()=>{
 });
 test('V10: build identity, noindex and isolated video controls',async()=>{
   const home=await readFile('dist/index.html','utf8');
-  assert.match(home,/name="englishsmart-release" content="12.0.0-rc.2"/);
+  assert.match(home,/name="englishsmart-release" content="12.1.0"/);
   assert.match(home,/name="robots" content="noindex, nofollow"/);
   assert.equal((home.match(/aria-haspopup="dialog"/g)||[]).length,6);
   assert.doesNotMatch(home,/<iframe/);
@@ -48,11 +48,11 @@ test('V10.0.2: personalized information without company selection; social links 
   }
   assert.match(renderPage('/',ctx).body,/id="podcast-episodios"/);
 });
-test('V10.0.3: one shared partnership call to action for both audiences',()=>{
+test('V10.0.3: one partnership call to action for eligible collaborators',()=>{
   for(const route of ['/','/becas-y-convenios/']){
     const body=renderPage(route,ctx).body;
     assert.equal((body.match(/id="v10-partner-info"/g)||[]).length,1);
-    assert.match(body,/fortalecer tu inglés o capacitar a tu equipo/);
+    assert.match(body,/Si tu organización tiene un convenio con EnglishSmart/);
     assert.doesNotMatch(body,/v10-partner-business|v61-business|Solicita información para tu empresa/);
   }
 });

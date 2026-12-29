@@ -12,4 +12,4 @@ test('Interior capabilities preserved',()=>{
     }
   }
 });
-test('Legacy company route is a compatibility page',()=>{assert.ok(routes.includes('/empresas/'));const html=renderPage('/empresas/',ctx).body;assert.match(html,/becas-y-convenios/);assert.doesNotMatch(html,/company-metrics|export-company/);});
+test('Corporate route offers dedicated training without fictitious dashboard',()=>{assert.ok(routes.includes('/empresas/'));const html=renderPage('/empresas/',ctx).body;assert.match(html,/becas-y-convenios/);assert.doesNotMatch(html,/company-metrics|export-company/);});

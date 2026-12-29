@@ -117,3 +117,9 @@ Revisión lingüística e institucional, autoría real, feed/episodios y permiso
 - Conservación del último resultado histórico y registro completo de nuevos intentos,
   con meta semanal y mejor resultado por recurso.
 - Estilos aislados a Aprende; resto del sitio V12 RC1 sin cambios de contenido.
+
+## 12.1.0 — Cursos empresariales y evaluación
+- Página de inglés para empresas separada de Business English y becas/convenios, con acceso en menú, inicio y cursos.
+- Diez logotipos de clientes históricos o actuales tal como aparecen en el sitio institucional, sin clasificar su vigencia contractual.
+- Tipografía de la pantalla inicial de evaluación corregida para móviles, sin alterar las preguntas ni la calificación.
+- Fuente de logotipos y oferta: https://englishsmart.com.mx/cursos-empresariales/ (consulta del 29 de diciembre de 2026).

@@ -5,14 +5,14 @@ import {learningIndex} from './src/learning.mjs';import {validateContent,lessons
 import {routes,renderPage} from './src/pages.mjs';import {institution} from './src/data.mjs';import {icon,esc} from './src/components.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),dist=path.join(root,'dist');
 const revision=process.env.GITHUB_SHA||'local';
-const release='12.0.0-rc.2';
+const release='12.1.0';
 const production=process.env.SITE_ENV==='production';
 if(production&&!process.env.SITE_URL)throw new Error('Define SITE_URL con el dominio aprobado antes del build de producción.');
 const origin=(process.env.SITE_URL||'http://127.0.0.1:4180').replace(/\/$/,'');
 export function context(route){const depth=route.split('/').filter(Boolean).length,prefix=depth?'../'.repeat(depth):'./';return {link:r=>prefix+r.replace(/^\//,''),asset:n=>prefix+'assets/'+n,prefix};}
-export function documentFor(route){const {link:a,asset,prefix}=context(route),p=renderPage(route,{link:a,asset});const canonical=origin+(route==='/404/'?'/404.html':route==='/empresas/'?'/becas-y-convenios/':route==='/student-zone/'?'/aprende/':route);const privatePage=route.startsWith('/student-zone/')||route==='/evaluacion-de-nivel/'||route==='/404/'||route==='/empresas/';
+export function documentFor(route){const {link:a,asset,prefix}=context(route),p=renderPage(route,{link:a,asset});const canonical=origin+(route==='/404/'?'/404.html':route==='/student-zone/'?'/aprende/':route);const privatePage=route.startsWith('/student-zone/')||route==='/evaluacion-de-nivel/'||route==='/404/';
 const student=route.startsWith('/student-zone/actividad/'),exam=route==='/evaluacion-de-nivel/',focused=student||exam;
-const menuGroups=[['Cursos','/#cursos'],['Conócenos','/#conocenos'],['Convenios','/#convenios'],['EnglishSmart Aprende','/aprende/'],['Blog','/blog/']];
+const menuGroups=[['Cursos','/#cursos'],['Conócenos','/#conocenos'],['Convenios','/#convenios'],['Empresas','/empresas/'],['EnglishSmart Aprende','/aprende/'],['Blog','/blog/']];
 const brand='<a class="brand" href="'+a('/')+'" aria-label="EnglishSmart, inicio"><img src="'+asset('logo.webp')+'" width="150" height="66" alt="EnglishSmart"></a>';
 const header=focused?`<header class="one-app-header"><div class="container">${brand}<nav class="one-app-actions" aria-label="Navegación superior">${student&&route!=='/student-zone/'?'<a class="text-link" href="'+a('/aprende/#practica')+'">EnglishSmart Aprende</a>':''}<a class="one-home-link" href="${a('/')}">← Volver al inicio</a></nav></div></header>`:`<header class="site-header one-header"><div class="container header-inner">${brand}<button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú">${icon('menu')}</button><nav id="main-navigation" aria-label="Navegación principal">${menuGroups.map(([label,url])=>`<div class="nav-group"><a href="${a(url)}" ${(route===url||(url==='/aprende/'&&(route.startsWith('/aprende/')||route==='/student-zone/')))?'aria-current="page"':''}>${label}</a></div>`).join('')}</nav><div class="header-actions"><a class="button primary" href="${a('/evaluacion-de-nivel/')}">Evalúate gratis</a></div></div></header>`;
 const appNav=student?`<nav class="one-bottom-nav" aria-label="EnglishSmart Aprende">${[['Aprende','inicio','book'],['Práctica','practica','check'],['Progreso','progreso','spark'],['Mi biblioteca','perfil','users']].map(([label,id,ic])=>`<a href="${a('/aprende/#'+id)}">${icon(ic)}<span>${label}</span></a>`).join('')}</nav>`:'';
@@ -29,7 +29,7 @@ for(const r of routes){const dir=path.join(dist,r);await mkdir(dir,{recursive:tr
 const baseRoot=new URL(origin).pathname.replace(/\/$/,'')+'/';
 let notFound=documentFor('/404/').replaceAll('../',baseRoot);await writeFile(path.join(dist,'404.html'),notFound);
 await writeFile(path.join(dist,'robots.txt'),production?`User-agent: *\nAllow: /\nDisallow: /student-zone/\nDisallow: /evaluacion-de-nivel/\nSitemap: ${origin}/sitemap.xml\n`:'User-agent: *\nAllow: /\n# Demo: cada HTML contiene noindex; permitir rastreo hace visible la directiva.\n');
-const publicRoutes=routes.filter(r=>!r.startsWith('/student-zone/')&&r!=='/evaluacion-de-nivel/'&&r!=='/empresas/');await writeFile(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+publicRoutes.map(r=>`<url><loc>${origin}${r}</loc></url>`).join('')+'</urlset>');
+const publicRoutes=routes.filter(r=>!r.startsWith('/student-zone/')&&r!=='/evaluacion-de-nivel/');await writeFile(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+publicRoutes.map(r=>`<url><loc>${origin}${r}</loc></url>`).join('')+'</urlset>');
 await writeFile(path.join(dist,'version.json'),JSON.stringify({release,commit:revision,environment:production?'production':'demo',routes:routes.length},null,2));
 await writeFile(path.join(dist,'search-index.json'),JSON.stringify(learningIndex));
 await writeFile(path.join(dist,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'+(!production?'  X-Robots-Tag: noindex, nofollow\n':''));
