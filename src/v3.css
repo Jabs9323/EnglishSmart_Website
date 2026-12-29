@@ -302,3 +302,11 @@ body[data-route="/"] .v6-course-grid article .one-course{margin-bottom:10px}
 #clientes-empresariales,#empresas{scroll-margin-top:100px}
 @media(max-width:900px){.corporate-program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.corporate-client-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.corporate-hero,.corporate-teaser,.corporate-process{grid-template-columns:1fr;gap:22px}.corporate-hero h1{font-size:clamp(2.25rem,8vw,3.1rem)}.corporate-hero .actions{align-items:flex-start}.corporate-teaser figure{max-width:none}.corporate-program-grid{grid-template-columns:1fr;gap:12px}.corporate-client-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.corporate-client-grid li{padding:10px;min-height:74px}.corporate-contact{flex-direction:column;align-items:flex-start}.corporate-related{align-items:flex-start;flex-direction:column}}
+
+/* V12.2: a standalone corporate section aligned with the home partnership block. */
+.corporate-home>h2{line-height:1.12;margin:12px 0 18px}
+.corporate-home>p{max-width:900px}
+.corporate-home-clients{font-size:1.04rem;line-height:1.4;margin:23px 0 0}
+.corporate-home .corporate-client-grid{margin:12px 0 20px}
+.corporate-home-contact p{max-width:750px}
+@media(max-width:650px){.corporate-home .corporate-client-grid{margin-bottom:16px}.corporate-home-contact{grid-template-columns:minmax(0,1fr)}.corporate-home-contact .button{justify-self:start}}

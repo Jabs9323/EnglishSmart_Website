@@ -56,8 +56,13 @@ for(const width of [320,360,390,768,1366]){
   if(await page.locator('.corporate-client-grid img').count()!==10)throw new Error('Logotipos corporativos incompletos');
   if(await page.locator('.corporate-client-grid img').evaluateAll(imgs=>imgs.some(i=>!i.complete||i.naturalWidth===0)))throw new Error('Logotipo corporativo no carga');
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw new Error('Desbordamiento empresas a '+width);
+  await page.goto(base+'/');await loadImages();
+  if(await page.locator('#empresas .corporate-client-grid img').count()!==10)throw new Error('Logotipos de inicio incompletos');
+  if(await page.locator('#empresas .corporate-client-grid img').evaluateAll(imgs=>imgs.some(i=>!i.complete||i.naturalWidth===0)))throw new Error('Logotipo de inicio no carga');
+  if(!await page.evaluate(()=>!!(document.querySelector('#empresas').compareDocumentPosition(document.querySelector('#convenios'))&Node.DOCUMENT_POSITION_FOLLOWING)))throw new Error('Orden de secciones incorrecto');
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw new Error('Desbordamiento inicio a '+width);
 }
-checks.push('V12.1: título legible y página empresarial con diez logotipos en cinco resoluciones');
+checks.push('V12.2: título legible y diez logotipos en inicio y página empresarial, orden y cinco resoluciones');
 await page.goto(base+'/empresas/');if(await page.locator('#company-metrics').count())throw new Error('Dashboard público');await page.goto(base+'/becas-y-convenios/');if(await page.locator('#v3-company-select').count())throw new Error('Selector de empresa público');if(!new URL(await page.locator('#v10-partner-info').getAttribute('href')).searchParams.get('text').includes('más información'))throw new Error('Mensaje de información incorrecto');await page.goto(base+'/');if(await page.locator('#english-in-action,#v3-company-select').count())throw new Error('Secciones redundantes en inicio');if(await page.locator('.footer-community .v3-social-link').count()!==4)throw new Error('Redes del footer incompletas');checks.push('V10.0.2: convenios sin selector público, solicitud de información y redes conservadas en footer');
 await page.setViewportSize({width:360,height:800});await page.goto(base+'/');await page.locator('.menu-toggle').click();if(!await page.locator('#main-navigation').isVisible())throw new Error('Menú móvil no abre');await page.keyboard.press('Escape');if(await page.locator('.menu-toggle').getAttribute('aria-expanded')!=='false')throw new Error('Menú móvil no cierra');checks.push('Menú móvil y cierre con Escape');
 for(const width of [390,1366]){

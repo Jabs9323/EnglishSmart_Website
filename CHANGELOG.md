@@ -1,3 +1,8 @@
+# EnglishSmart ONE V12.2 · 29 de diciembre de 2026
+
+- Inicio: sección independiente de Inglés para empresas antes de Becas y convenios, con diez logotipos de clientes, contacto empresarial y enlace a los cursos.
+- Conserva los convenios, la página empresarial completa y las demás funcionalidades.
+
 # EnglishSmart ONE V12 RC1 · revisión privada
 
 - Refinamiento institucional: portada, cuatro cursos, CTA contextuales, textos de metodología, trayectoria, Aprende, podcast y contacto; preserva preguntas frecuentes, rutas, funciones e imágenes.

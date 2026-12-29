@@ -30,3 +30,21 @@ test('V12.1: focused assessment title has normal tracking and readable line heig
  const css=await readFile('dist/v3.css','utf8');
  assert.match(css,/\.one-focused \.one-exam-start h1\{[^}]*letter-spacing:normal;line-height:1\.3/);
 });
+
+test('V12.2: homepage corporate section precedes partnerships and shares the complete client grid',()=>{
+ const home=renderPage('/',ctx).body;
+ const corporate=home.match(/<section[^>]*id="empresas"[^>]*>[\s\S]*?<\/section>/)[0];
+ const partners=home.match(/<section[^>]*id="convenios"[^>]*>[\s\S]*?<\/section>/)[0];
+ assert.ok(home.indexOf(corporate)<home.indexOf(partners));
+ assert.match(corporate,/<h2[^>]*>Inglés para empresas<\/h2>/);
+ const logos=html=>[...html.matchAll(/src="\/assets\/(clientes-[\w-]+\.png)" alt="([^"]+)"/g)].map(m=>m.slice(1));
+ assert.deepEqual(logos(corporate),logos(renderPage('/empresas/',ctx).body));
+ assert.equal(logos(corporate).length,10);
+ assert.match(corporate,/href="\/empresas\/"/);
+ const target=corporate.match(/href="(https:\/\/wa\.me\/[^"]+)"/)[1];
+ assert.match(new URL(target).searchParams.get('text'),/capacitación en inglés para nuestros colaboradores/);
+ assert.doesNotMatch(corporate,/team.webp|PepsiCo|Peterson Spring/);
+ assert.match(partners,/PepsiCo/);
+ assert.match(partners,/Peterson Spring/);
+ assert.doesNotMatch(partners,/clientes-/);
+});
